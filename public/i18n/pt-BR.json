@@ -39,7 +39,6 @@
     "detetive": {
       "titulo": "O Detetive",
       "sinopse": "Um colar de pérolas sumiu do Hotel Aurora. As fichas da delegacia estão cheias de registros repetidos e contradições. Cada tabela organizada é uma pista.",
-      "unidade": "Pista",
       "personagens": { "lupa": "Detetive Lupa", "tito": "Tito, o escrivão" },
       "final": {
         "titulo": "Caso encerrado!",
@@ -49,7 +48,6 @@
     "engenheiro": {
       "titulo": "O Engenheiro da Colônia",
       "sinopse": "Você chega à Colônia Vega-3 e herda um banco de dados mal projetado: suprimentos duplicados, módulos que somem, oxigênio com dois valores. Cada fase conserta um subsistema.",
-      "unidade": "Subsistema",
       "personagens": { "ravi": "Engenheiro Ravi", "orbi": "ORBI, a IA da colônia" },
       "final": {
         "titulo": "Colônia religada!",
