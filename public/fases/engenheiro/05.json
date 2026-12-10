@@ -1,0 +1,90 @@
+{
+  "id": "engenheiro-05",
+  "historia": "engenheiro",
+  "numero": 5,
+  "conceito": "DF",
+  "etapas": ["dependencias"],
+  "tabela": {
+    "nome": "peca",
+    "colunas": [
+      {"id": "cod_peca", "tipo": "texto"},
+      {"id": "nome_peca", "tipo": "texto"},
+      {"id": "sistema", "tipo": "texto"},
+      {"id": "cod_fornecedor", "tipo": "texto"},
+      {"id": "nome_fornecedor", "tipo": "texto"},
+      {"id": "planeta_origem", "tipo": "texto"}
+    ]
+  },
+  "dependencias": [
+    {"de": ["cod_peca"], "para": ["nome_peca", "sistema", "cod_fornecedor"]},
+    {"de": ["cod_fornecedor"], "para": ["nome_fornecedor", "planeta_origem"]}
+  ],
+  "linhas": [
+    {
+      "cod_peca": "P1",
+      "nome_peca": "válvula",
+      "sistema": "oxigênio",
+      "cod_fornecedor": "F1",
+      "nome_fornecedor": "Vale Cristal",
+      "planeta_origem": "Kalyx"
+    },
+    {"cod_peca": "P2", "nome_peca": "filtro", "sistema": "oxigênio", "cod_fornecedor": "F2", "nome_fornecedor": "AeroNova", "planeta_origem": "Marte"},
+    {
+      "cod_peca": "P3",
+      "nome_peca": "válvula",
+      "sistema": "água",
+      "cod_fornecedor": "F1",
+      "nome_fornecedor": "Vale Cristal",
+      "planeta_origem": "Kalyx"
+    },
+    {
+      "cod_peca": "P4",
+      "nome_peca": "painel solar",
+      "sistema": "energia",
+      "cod_fornecedor": "F3",
+      "nome_fornecedor": "AeroNova",
+      "planeta_origem": "Titã"
+    },
+    {"cod_peca": "P5", "nome_peca": "bomba", "sistema": "água", "cod_fornecedor": "F2", "nome_fornecedor": "AeroNova", "planeta_origem": "Marte"}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 5: Quem determina o quê",
+      "resumo": "Dependências funcionais: o que um valor revela sobre outro.",
+      "missao": "Descubra todas as dependências funcionais do inventário de peças.",
+      "falas": [
+        {"quem": "ravi", "expressao": "pensativo", "texto": "Antes de mexer em mais tabelas, preciso mapear as regras. Quem determina o quê."},
+        {"quem": "orbi", "expressao": "neutro", "texto": "Exemplo: se eu sei o código da peça, eu sei o nome dela?"},
+        {
+          "quem": "ravi",
+          "expressao": "neutro",
+          "texto": "Isso. É uma dependência funcional: cod_peca → nome_peca. Mas cuidado com os dados de exemplo. Às vezes eles enganam. As regras mandam."
+        }
+      ],
+      "regras": [
+        "Cada peça tem um código único, um nome e pertence a um único sistema da colônia.",
+        "Cada peça é comprada de um único fornecedor.",
+        "Cada fornecedor tem um código único, um nome e fica em um único planeta.",
+        "Peças diferentes podem ter o mesmo nome (existem válvulas em vários sistemas).",
+        "Pode haver fornecedores com o mesmo nome em planetas diferentes."
+      ],
+      "dicas": [
+        "Comece pelos códigos: o que o código da peça determina? E o código do fornecedor?",
+        "Desconfie das coincidências. Há duas empresas AeroNova: o nome do fornecedor determina o planeta?",
+        "Se você marcou cod_peca → cod_fornecedor e cod_fornecedor → planeta_origem, não precisa marcar cod_peca → planeta_origem. É consequência."
+      ],
+      "conclusao": [
+        {
+          "quem": "ravi",
+          "expressao": "comemorando",
+          "texto": "Duas AeroNova, uma em Marte e outra em Titã. Se eu pedisse pelo nome, a peça viria do planeta errado."
+        },
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Isso explica o painel solar que chegou de Marte com cheiro de poeira vermelha. Falha 12 resolvida."
+        }
+      ]
+    }
+  }
+}

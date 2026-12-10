@@ -1,0 +1,33 @@
+{
+  "dependencias": [[{"de": ["cod_modulo", "sistema"], "para": ["tecnico"]}, {"de": ["tecnico"], "para": ["sistema"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {"nome": "tecnico", "atributos": ["tecnico", "sistema"], "pk": ["tecnico"], "fks": []},
+        {
+          "nome": "suporte",
+          "atributos": ["cod_modulo", "tecnico"],
+          "pk": ["cod_modulo", "tecnico"],
+          "fks": [{"atributos": ["tecnico"], "referencia": "tecnico"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {
+      "etapa": "decomposicao",
+      "erro": "fnbc",
+      "resposta": {"tabelas": [{"nome": "suporte", "atributos": ["cod_modulo", "sistema", "tecnico"], "pk": ["cod_modulo", "sistema"], "fks": []}]}
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "juncao_com_perda",
+      "resposta": {
+        "tabelas": [
+          {"nome": "tecnico", "atributos": ["tecnico", "sistema"], "pk": ["tecnico"], "fks": []},
+          {"nome": "suporte", "atributos": ["cod_modulo", "sistema"], "pk": ["cod_modulo", "sistema"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

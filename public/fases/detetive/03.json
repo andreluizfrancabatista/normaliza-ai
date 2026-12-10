@@ -1,0 +1,82 @@
+{
+  "id": "detetive-03",
+  "historia": "detetive",
+  "numero": 3,
+  "conceito": "1FN",
+  "etapas": ["atomizacao", "dependencias", "decomposicao"],
+  "formaAlvo": "1FN",
+  "tabela": {
+    "nome": "ficha_suspeito",
+    "colunas": [
+      {"id": "id_suspeito", "tipo": "inteiro"},
+      {"id": "nome", "tipo": "texto"},
+      {"id": "apelido", "tipo": "texto"},
+      {"id": "endereco", "tipo": "texto"},
+      {"id": "telefones", "tipo": "texto"}
+    ]
+  },
+  "atomizacao": {
+    "compostos": [{"coluna": "endereco", "partes": [{"id": "rua", "tipo": "texto"}, {"id": "numero", "tipo": "inteiro"}, {"id": "cidade", "tipo": "texto"}]}],
+    "multivalorados": [{"coluna": "telefones", "vira": {"id": "telefone", "tipo": "texto"}}]
+  },
+  "dependencias": [{"de": ["id_suspeito"], "para": ["nome", "apelido", "rua", "numero", "cidade"]}],
+  "linhas": [
+    {
+      "id_suspeito": 1,
+      "nome": "Bento Vidal",
+      "apelido": "Bentão",
+      "endereco": {"rua": "Rua das Acácias", "numero": 10, "cidade": "Vila Serena"},
+      "telefones": ["3271-1111", "99999-0001"]
+    },
+    {
+      "id_suspeito": 2,
+      "nome": "Clara Moura",
+      "apelido": "Clarinha",
+      "endereco": {"rua": "Av. Central", "numero": 500, "cidade": "Vila Serena"},
+      "telefones": ["3271-2222"]
+    },
+    {
+      "id_suspeito": 3,
+      "nome": "Dario Fontes",
+      "apelido": "Dedé",
+      "endereco": {"rua": "Travessa do Sol", "numero": 3, "cidade": "Porto Neblina"},
+      "telefones": ["98888-0003", "3271-3333", "3271-1111"]
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 3: A ficha que guardava tudo numa célula",
+      "resumo": "Endereço inteiro num campo e telefones em lista: hora da 1FN.",
+      "missao": "Deixe a ficha de suspeitos na 1FN: só valores atômicos.",
+      "falas": [
+        {
+          "quem": "tito",
+          "expressao": "neutro",
+          "texto": "Fiz uma ficha caprichada! O endereço inteiro cabe numa célula e os telefones vão todos juntos, separados por ponto e vírgula."
+        },
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Caprichada... E como eu procuro todos os suspeitos da cidade de Vila Serena?"},
+        {"quem": "tito", "expressao": "neutro", "texto": "Hum. Lendo célula por célula?"},
+        {"quem": "lupa", "expressao": "neutro", "texto": "Exato o problema. Uma célula deve guardar um único valor indivisível."}
+      ],
+      "regras": [
+        "Cada suspeito tem um ID único, um nome, um apelido e um único endereço (rua, número e cidade).",
+        "Um suspeito pode ter vários telefones.",
+        "Um mesmo telefone pode ser de mais de um suspeito (pense num telefone fixo de casa)."
+      ],
+      "dicas": [
+        "Atributo composto: uma célula junta partes diferentes de uma informação. Atributo multivalorado: uma célula guarda uma lista de valores do mesmo tipo.",
+        "Depois de atomizar, pense: o ID do suspeito ainda identifica uma única linha, se cada telefone virou uma linha?",
+        "Na 1FN, uma solução é manter tudo numa tabela com chave (id_suspeito, telefone). Outra é separar os telefones numa tabela própria."
+      ],
+      "conclusao": [
+        {
+          "quem": "lupa",
+          "expressao": "comemorando",
+          "texto": "Agora cada célula guarda uma coisa só. Já dá para buscar por cidade, por rua, por telefone..."
+        },
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Espera. O telefone 3271-1111 é de Bento e de Dario. Os dois dividem a mesma casa?"},
+        {"quem": "tito", "expressao": "neutro", "texto": "Vou anotar isso. Uma vez só, prometo."}
+      ]
+    }
+  }
+}

@@ -1,0 +1,88 @@
+{
+  "id": "engenheiro-03",
+  "historia": "engenheiro",
+  "numero": 3,
+  "conceito": "1FN",
+  "etapas": ["atomizacao", "dependencias", "decomposicao"],
+  "formaAlvo": "1FN",
+  "tabela": {
+    "nome": "cadastro_tripulante",
+    "colunas": [
+      {"id": "matricula", "tipo": "texto"},
+      {"id": "nome", "tipo": "texto"},
+      {"id": "funcao", "tipo": "texto"},
+      {"id": "alojamento", "tipo": "texto"},
+      {"id": "especialidades", "tipo": "texto"}
+    ]
+  },
+  "atomizacao": {
+    "compostos": [{"coluna": "alojamento", "partes": [{"id": "modulo", "tipo": "texto"}, {"id": "setor", "tipo": "texto"}, {"id": "beliche", "tipo": "inteiro"}]}],
+    "multivalorados": [{"coluna": "especialidades", "vira": {"id": "especialidade", "tipo": "texto"}}]
+  },
+  "dependencias": [{"de": ["matricula"], "para": ["nome", "funcao", "modulo", "setor", "beliche"]}],
+  "linhas": [
+    {
+      "matricula": "T01",
+      "nome": "Yara Sol",
+      "funcao": "piloto",
+      "alojamento": {"modulo": "M4", "setor": "B", "beliche": 2},
+      "especialidades": ["navegação", "reparo de casco"]
+    },
+    {
+      "matricula": "T02",
+      "nome": "Bruno Kepler",
+      "funcao": "médico",
+      "alojamento": {"modulo": "M1", "setor": "A", "beliche": 1},
+      "especialidades": ["primeiros socorros"]
+    },
+    {
+      "matricula": "T03",
+      "nome": "Tainá Lua",
+      "funcao": "botânica",
+      "alojamento": {"modulo": "M4", "setor": "C", "beliche": 1},
+      "especialidades": ["hidroponia", "química", "primeiros socorros"]
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 3: O cadastro espremido",
+      "resumo": "Alojamento num campo só e especialidades em lista: hora da 1FN.",
+      "missao": "Deixe o cadastro de tripulantes na 1FN: só valores atômicos.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Emergência médica simulada: preciso de alguém com \"primeiros socorros\". Minha busca encontrou zero pessoas."
+        },
+        {
+          "quem": "ravi",
+          "expressao": "pensativo",
+          "texto": "Zero? A Tainá tem essa especialidade. Ah, entendi: está escondida numa lista dentro de uma célula."
+        },
+        {
+          "quem": "ravi",
+          "expressao": "neutro",
+          "texto": "E o alojamento junta módulo, setor e beliche num valor só. Hora de deixar cada célula com um valor indivisível."
+        }
+      ],
+      "regras": [
+        "Cada tripulante tem uma matrícula única, um nome, uma função e um único alojamento (módulo, setor e beliche).",
+        "Um tripulante pode ter várias especialidades.",
+        "Vários tripulantes podem ter a mesma especialidade."
+      ],
+      "dicas": [
+        "Atributo composto: uma célula junta partes diferentes de uma informação. Atributo multivalorado: uma célula guarda uma lista de valores do mesmo tipo.",
+        "Depois de atomizar, cada especialidade vira uma linha. A matrícula sozinha ainda identifica cada linha?",
+        "Na 1FN, você pode manter uma tabela com chave (matricula, especialidade) ou separar as especialidades numa tabela própria."
+      ],
+      "conclusao": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Nova busca por \"primeiros socorros\": 2 pessoas. Estou emocionada. Isso é emoção? Vou registrar como falha 38."
+        },
+        {"quem": "ravi", "expressao": "comemorando", "texto": "Não é falha, ORBI. É progresso."}
+      ]
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "id": "detetive-05",
+  "historia": "detetive",
+  "numero": 5,
+  "conceito": "DF",
+  "etapas": ["dependencias"],
+  "tabela": {
+    "nome": "evidencia",
+    "colunas": [
+      {"id": "cod_evidencia", "tipo": "texto"},
+      {"id": "descricao", "tipo": "texto"},
+      {"id": "local_encontrado", "tipo": "texto"},
+      {"id": "cod_perito", "tipo": "texto"},
+      {"id": "nome_perito", "tipo": "texto"},
+      {"id": "laboratorio", "tipo": "texto"}
+    ]
+  },
+  "dependencias": [{"de": ["cod_evidencia"], "para": ["descricao", "local_encontrado", "cod_perito"]}, {"de": ["cod_perito"], "para": ["nome_perito", "laboratorio"]}],
+  "linhas": [
+    {
+      "cod_evidencia": "E1",
+      "descricao": "luva de couro",
+      "local_encontrado": "saguão",
+      "cod_perito": "P7",
+      "nome_perito": "Irene Kast",
+      "laboratorio": "Lab Central"
+    },
+    {
+      "cod_evidencia": "E2",
+      "descricao": "fio de pérola",
+      "local_encontrado": "quarto 204",
+      "cod_perito": "P3",
+      "nome_perito": "Hugo Brandt",
+      "laboratorio": "Lab Norte"
+    },
+    {
+      "cod_evidencia": "E3",
+      "descricao": "luva de couro",
+      "local_encontrado": "cozinha",
+      "cod_perito": "P7",
+      "nome_perito": "Irene Kast",
+      "laboratorio": "Lab Central"
+    },
+    {
+      "cod_evidencia": "E4",
+      "descricao": "bilhete rasgado",
+      "local_encontrado": "quarto 204",
+      "cod_perito": "P3",
+      "nome_perito": "Hugo Brandt",
+      "laboratorio": "Lab Norte"
+    },
+    {
+      "cod_evidencia": "E5",
+      "descricao": "pegada de lama",
+      "local_encontrado": "jardim",
+      "cod_perito": "P9",
+      "nome_perito": "Irene Kast",
+      "laboratorio": "Lab Norte"
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 5: Quem determina o quê",
+      "resumo": "Dependências funcionais: o que um valor revela sobre outro.",
+      "missao": "Descubra todas as dependências funcionais das evidências.",
+      "falas": [
+        {
+          "quem": "lupa",
+          "expressao": "pensativo",
+          "texto": "Antes de reorganizar mais fichas, preciso entender as regras do jogo. Quem determina o quê."
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "Tipo: se eu sei o código da evidência, eu sei o que ela é?"},
+        {
+          "quem": "lupa",
+          "expressao": "neutro",
+          "texto": "Exatamente. Isso é uma dependência funcional: cod_evidencia → descricao. Mas cuidado: os dados de exemplo podem enganar. Confie nas regras."
+        }
+      ],
+      "regras": [
+        "Cada evidência tem um código único, uma descrição e o local onde foi encontrada.",
+        "Cada evidência é analisada por um único perito.",
+        "Cada perito tem um código único, um nome e trabalha em um único laboratório.",
+        "Evidências diferentes podem ter a mesma descrição (existem muitas luvas no mundo).",
+        "Pode haver peritos com o mesmo nome."
+      ],
+      "dicas": [
+        "Comece pelos códigos: o que o código da evidência determina? E o código do perito?",
+        "Desconfie de dependências que \"funcionam\" nos dados mas nenhuma regra garante. Repare nas duas Irene Kast.",
+        "Se você já marcou cod_evidencia → cod_perito e cod_perito → laboratorio, não precisa marcar cod_evidencia → laboratorio: ela é consequência."
+      ],
+      "conclusao": [
+        {
+          "quem": "lupa",
+          "expressao": "comemorando",
+          "texto": "Duas peritas chamadas Irene Kast, em laboratórios diferentes. Se eu confiasse só nos nomes, mandaria a luva para o lugar errado."
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "Então o nome não determina o laboratório."},
+        {"quem": "lupa", "expressao": "neutro", "texto": "Não. Só o código do perito. Guarde isso: dependências vêm das regras, não da coincidência."}
+      ]
+    }
+  }
+}

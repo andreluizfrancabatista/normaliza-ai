@@ -1,0 +1,59 @@
+{
+  "dependencias": [[{"de": ["id_suspeito"], "para": ["nome_suspeito", "apelido"]}, {"de": ["id_suspeito", "num_caso"], "para": ["duracao_min"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {"nome": "suspeito", "atributos": ["id_suspeito", "nome_suspeito", "apelido"], "pk": ["id_suspeito"], "fks": []},
+        {
+          "nome": "interrogatorio",
+          "atributos": ["id_suspeito", "num_caso", "duracao_min"],
+          "pk": ["id_suspeito", "num_caso"],
+          "fks": [{"atributos": ["id_suspeito"], "referencia": "suspeito"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["num_caso"], "para": ["duracao_min"]}]},
+    {"etapa": "dependencias", "erro": "df_faltando", "resposta": [{"de": ["id_suspeito"], "para": ["nome_suspeito", "apelido"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "fn2_parcial",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "interrogatorio",
+            "atributos": ["id_suspeito", "num_caso", "nome_suspeito", "apelido", "duracao_min"],
+            "pk": ["id_suspeito", "num_caso"],
+            "fks": []
+          }
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "atributo_faltando",
+      "resposta": {"tabelas": [{"nome": "suspeito", "atributos": ["id_suspeito", "nome_suspeito", "apelido"], "pk": ["id_suspeito"], "fks": []}]}
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fk_ausente",
+      "resposta": {
+        "tabelas": [
+          {"nome": "suspeito", "atributos": ["id_suspeito", "nome_suspeito", "apelido"], "pk": ["id_suspeito"], "fks": []},
+          {"nome": "interrogatorio", "atributos": ["id_suspeito", "num_caso", "duracao_min"], "pk": ["id_suspeito", "num_caso"], "fks": []}
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "juncao_com_perda",
+      "resposta": {
+        "tabelas": [
+          {"nome": "suspeito", "atributos": ["id_suspeito", "nome_suspeito", "apelido"], "pk": ["id_suspeito"], "fks": []},
+          {"nome": "caso", "atributos": ["num_caso", "duracao_min"], "pk": ["num_caso", "duracao_min"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

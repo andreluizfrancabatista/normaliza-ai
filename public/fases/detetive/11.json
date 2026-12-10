@@ -1,0 +1,62 @@
+{
+  "id": "detetive-11",
+  "historia": "detetive",
+  "numero": 11,
+  "conceito": "FNBC",
+  "bonus": true,
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "FNBC",
+  "exigirPreservacao": false,
+  "tabela": {
+    "nome": "defesa",
+    "colunas": [{"id": "id_suspeito", "tipo": "inteiro"}, {"id": "especialidade", "tipo": "texto"}, {"id": "advogado", "tipo": "texto"}]
+  },
+  "dependencias": [{"de": ["id_suspeito", "especialidade"], "para": ["advogado"]}, {"de": ["advogado"], "para": ["especialidade"]}],
+  "linhas": [
+    {"id_suspeito": 1, "especialidade": "criminal", "advogado": "Dra. Sílvia Reis"},
+    {"id_suspeito": 1, "especialidade": "civil", "advogado": "Dr. Mauro Leal"},
+    {"id_suspeito": 3, "especialidade": "criminal", "advogado": "Dra. Sílvia Reis"},
+    {"id_suspeito": 3, "especialidade": "civil", "advogado": "Dra. Nina Duarte"},
+    {"id_suspeito": 4, "especialidade": "criminal", "advogado": "Dr. Rui Tavares"}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Bônus: Os advogados de Bento",
+      "resumo": "Conteúdo extra: a forma normal de Boyce-Codd (FNBC).",
+      "missao": "Leve a tabela de defesa para a FNBC.",
+      "falas": [
+        {"quem": "tito", "expressao": "neutro", "texto": "Bento contratou dois advogados. A tabela de defesa está na 3FN, conferi três vezes!"},
+        {
+          "quem": "lupa",
+          "expressao": "pensativo",
+          "texto": "Está mesmo. Mas olha: o advogado determina a especialidade, e o advogado não é chave sozinho."
+        },
+        {
+          "quem": "lupa",
+          "expressao": "neutro",
+          "texto": "A FNBC é mais exigente que a 3FN: todo determinante precisa ser chave. Conteúdo extra, Tito. Para quem gosta de desafio."
+        }
+      ],
+      "regras": [
+        "Cada advogado atua em uma única especialidade.",
+        "Para cada especialidade, um suspeito tem um único advogado.",
+        "Uma especialidade tem vários advogados, e um advogado pode defender vários suspeitos."
+      ],
+      "dicas": [
+        "Esta tabela tem duas chaves candidatas. Descubra quais são.",
+        "Na 3FN, a DF advogado → especialidade é tolerada porque especialidade faz parte de uma chave. Na FNBC, não.",
+        "Separe advogado e especialidade numa tabela. O preço: a regra \"um advogado por especialidade para cada suspeito\" não cabe mais numa única tabela."
+      ],
+      "conclusao": [
+        {"quem": "lupa", "expressao": "comemorando", "texto": "FNBC alcançada. Todo determinante agora é chave."},
+        {
+          "quem": "lupa",
+          "expressao": "pensativo",
+          "texto": "Mas repare no preço: a regra \"um advogado por especialidade para cada suspeito\" não pode mais ser garantida por uma tabela só. Às vezes, a FNBC perde uma dependência."
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "Então nem sempre a forma mais alta é a melhor?"},
+        {"quem": "lupa", "expressao": "comemorando", "texto": "Exato. Por isso a 3FN é o alvo mais comum. Bom trabalho, parceiro."}
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "id": "engenheiro-04",
+  "historia": "engenheiro",
+  "numero": 4,
+  "conceito": "1FN",
+  "etapas": ["atomizacao", "dependencias", "decomposicao"],
+  "formaAlvo": "1FN",
+  "tabela": {
+    "nome": "missao",
+    "colunas": [
+      {"id": "cod_missao", "tipo": "texto"},
+      {"id": "destino", "tipo": "texto"},
+      {"id": "data_saida", "tipo": "data"},
+      {"id": "tripulante1", "tipo": "texto"},
+      {"id": "tarefa1", "tipo": "texto"},
+      {"id": "tripulante2", "tipo": "texto"},
+      {"id": "tarefa2", "tipo": "texto"},
+      {"id": "tripulante3", "tipo": "texto"},
+      {"id": "tarefa3", "tipo": "texto"}
+    ]
+  },
+  "atomizacao": {
+    "gruposRepetidos": [
+      {
+        "colunas": [["tripulante1", "tarefa1"], ["tripulante2", "tarefa2"], ["tripulante3", "tarefa3"]],
+        "viram": [{"id": "tripulante", "tipo": "texto"}, {"id": "tarefa", "tipo": "texto"}]
+      }
+    ]
+  },
+  "dependencias": [{"de": ["cod_missao"], "para": ["destino", "data_saida"]}, {"de": ["cod_missao", "tripulante"], "para": ["tarefa"]}],
+  "linhas": [
+    {
+      "cod_missao": "MS-01",
+      "destino": "Cratera Norte",
+      "data_saida": "2026-03-05",
+      "tripulante1": "Yara Sol",
+      "tarefa1": "pilotar",
+      "tripulante2": "Omar Vega",
+      "tarefa2": "coletar gelo",
+      "tripulante3": null,
+      "tarefa3": null
+    },
+    {
+      "cod_missao": "MS-02",
+      "destino": "Antena Sul",
+      "data_saida": "2026-03-06",
+      "tripulante1": "Tainá Lua",
+      "tarefa1": "consertar antena",
+      "tripulante2": "Yara Sol",
+      "tarefa2": "pilotar",
+      "tripulante3": "Bruno Kepler",
+      "tarefa3": "primeiros socorros"
+    },
+    {
+      "cod_missao": "MS-03",
+      "destino": "Órbita baixa",
+      "data_saida": "2026-03-08",
+      "tripulante1": "Omar Vega",
+      "tarefa1": "trocar painel solar",
+      "tripulante2": null,
+      "tarefa2": null,
+      "tripulante3": null,
+      "tarefa3": null
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 4: A nave de três lugares",
+      "resumo": "Três colunas para tripulantes. E se a missão precisar de quatro?",
+      "missao": "Elimine o grupo repetido da tabela de missões.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "A missão MS-04 precisa de quatro tripulantes. A tabela só tem lugar para três. Proponho deixar alguém para trás. Brincadeira. Quase."
+        },
+        {
+          "quem": "ravi",
+          "expressao": "pensativo",
+          "texto": "tripulante1, tripulante2, tripulante3... Colunas numeradas com a mesma informação. Isso é um grupo repetido."
+        },
+        {"quem": "ravi", "expressao": "neutro", "texto": "Ninguém fica para trás. Vamos consertar isso."}
+      ],
+      "regras": [
+        "Cada missão tem um código único, um destino e uma data de saída.",
+        "Uma missão pode levar qualquer quantidade de tripulantes.",
+        "Em cada missão, cada tripulante tem uma única tarefa, e o mesmo tripulante pode ir em várias missões."
+      ],
+      "dicas": [
+        "Procure colunas com números no nome que guardam o mesmo tipo de informação.",
+        "Depois de juntar o grupo, cada tripulante da missão vira uma linha. O código da missão sozinho ainda identifica a linha?",
+        "A tarefa depende da missão e do tripulante, juntos."
+      ],
+      "conclusao": [
+        {"quem": "orbi", "expressao": "neutro", "texto": "MS-04 confirmada com quatro tripulantes. E cabe uma quinta pessoa, se quiser ir também."},
+        {"quem": "ravi", "expressao": "comemorando", "texto": "Agora a tabela cresce para baixo, não para o lado. Do jeito certo."}
+      ]
+    }
+  }
+}

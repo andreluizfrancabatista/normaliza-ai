@@ -1,0 +1,63 @@
+{
+  "id": "engenheiro-08",
+  "historia": "engenheiro",
+  "numero": 8,
+  "conceito": "3FN",
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "3FN",
+  "tabela": {
+    "nome": "tripulante",
+    "colunas": [
+      {"id": "matricula", "tipo": "texto"},
+      {"id": "nome", "tipo": "texto"},
+      {"id": "cod_modulo", "tipo": "texto"},
+      {"id": "nome_modulo", "tipo": "texto"},
+      {"id": "nivel_oxigenio", "tipo": "inteiro"}
+    ]
+  },
+  "dependencias": [{"de": ["matricula"], "para": ["nome", "cod_modulo"]}, {"de": ["cod_modulo"], "para": ["nome_modulo", "nivel_oxigenio"]}],
+  "linhas": [
+    {"matricula": "T01", "nome": "Yara Sol", "cod_modulo": "M4", "nome_modulo": "Alojamento B", "nivel_oxigenio": 98},
+    {"matricula": "T02", "nome": "Bruno Kepler", "cod_modulo": "M1", "nome_modulo": "Enfermaria", "nivel_oxigenio": 95},
+    {"matricula": "T03", "nome": "Tainá Lua", "cod_modulo": "M4", "nome_modulo": "Alojamento B", "nivel_oxigenio": 98},
+    {"matricula": "T04", "nome": "Omar Vega", "cod_modulo": "M7", "nome_modulo": "Estufa", "nivel_oxigenio": 99}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 8: O oxigênio que morava na ficha",
+      "resumo": "Uma dependência transitiva: tripulante → módulo → oxigênio.",
+      "missao": "Leve a tabela de tripulantes para a 3FN.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Alerta: o nível de oxigênio do M4 é 98% para a Yara e 91% para a Tainá. Elas moram no mesmo módulo. Uma delas respira mais forte?"
+        },
+        {
+          "quem": "ravi",
+          "expressao": "pensativo",
+          "texto": "O oxigênio é do módulo, não da pessoa. Ele depende do módulo, que depende do tripulante."
+        },
+        {"quem": "ravi", "expressao": "neutro", "texto": "Dependência transitiva. A 3FN não deixa isso passar."}
+      ],
+      "regras": [
+        "Cada tripulante tem uma matrícula única, um nome e mora em um único módulo.",
+        "Cada módulo tem um código único, um nome e um único nível de oxigênio medido.",
+        "Um módulo abriga vários tripulantes."
+      ],
+      "dicas": [
+        "A tabela já está na 2FN: a chave tem um atributo só. O problema agora é outro.",
+        "Há atributos que dependem de outro atributo que não é chave. Qual atributo \"intermediário\" determina outros?",
+        "Leve o módulo e o que depende dele para uma tabela própria, e deixe o código do módulo na tabela de tripulantes como chave estrangeira."
+      ],
+      "conclusao": [
+        {"quem": "ravi", "expressao": "comemorando", "texto": "Cada módulo com um único nível de oxigênio. Sem versões diferentes para cada morador."},
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Medição corrigida: 98% para todos no M4. Ninguém respira mais forte. Que pena, eu tinha uma teoria."
+        }
+      ]
+    }
+  }
+}

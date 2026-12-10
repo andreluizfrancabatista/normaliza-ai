@@ -1,0 +1,282 @@
+{
+  "app": {
+    "titulo": "Normaliza Aí",
+    "descricao": "Normaliza Aí: um jogo para aprender normalização de bancos de dados relacionais. Anomalias, dependências funcionais, 1FN, 2FN, 3FN e FNBC.",
+    "carregando": "Carregando...",
+    "erroCarregar": "Não foi possível carregar o jogo. Confira a conexão e recarregue a página.",
+    "pularConteudo": "Ir para o conteúdo",
+    "modoTeste": "Modo de teste: fase aberta pelo endereço. Nada é salvo nem enviado.",
+    "semArmazenamento": "Seu navegador não permite salvar o progresso. Você pode jogar, mas use \"Exportar progresso\" antes de fechar a página."
+  },
+  "comum": {
+    "fechar": "Fechar",
+    "cancelar": "Cancelar",
+    "confirmar": "Confirmar",
+    "continuar": "Continuar",
+    "voltar": "Voltar",
+    "copiar": "Copiar",
+    "copiado": "Copiado!",
+    "proximo": "Próximo",
+    "pular": "Pular conversa",
+    "sim": "Sim",
+    "nao": "Não"
+  },
+  "inicio": {
+    "subtitulo": "Desmonte tabelas bagunçadas, descubra dependências e leve tudo até a 3FN.",
+    "escolha": "Escolha sua história",
+    "explicacaoEscolha": "As duas histórias ensinam o mesmo conteúdo, com dados e enredo diferentes. O progresso de cada uma é separado.",
+    "progresso": "{feitas} de {total} fases",
+    "comecar": "Começar",
+    "continuar": "Continuar",
+    "comoJogar": "Como jogar",
+    "exportar": "Exportar progresso",
+    "importar": "Importar progresso",
+    "reiniciar": "Reiniciar",
+    "sobre": "Sobre o jogo",
+    "rodape": "Normaliza Aí é software livre (licença MIT). Também experimente o SQL Planet."
+  },
+  "historias": {
+    "detetive": {
+      "titulo": "O Detetive",
+      "sinopse": "Um colar de pérolas sumiu do Hotel Aurora. As fichas da delegacia estão cheias de registros repetidos e contradições. Cada tabela organizada é uma pista.",
+      "unidade": "Pista",
+      "personagens": { "lupa": "Detetive Lupa", "tito": "Tito, o escrivão" },
+      "final": {
+        "titulo": "Caso encerrado!",
+        "texto": "Fichas organizadas, contradições expostas e um culpado atrás das grades. A delegacia nunca teve um banco de dados tão limpo."
+      }
+    },
+    "engenheiro": {
+      "titulo": "O Engenheiro da Colônia",
+      "sinopse": "Você chega à Colônia Vega-3 e herda um banco de dados mal projetado: suprimentos duplicados, módulos que somem, oxigênio com dois valores. Cada fase conserta um subsistema.",
+      "unidade": "Subsistema",
+      "personagens": { "ravi": "Engenheiro Ravi", "orbi": "ORBI, a IA da colônia" },
+      "final": {
+        "titulo": "Colônia religada!",
+        "texto": "Zero falhas abertas. Os dados da Vega-3 agora estão normalizados, e ORBI até aprendeu a contar piadas (ruins)."
+      }
+    }
+  },
+  "mapa": {
+    "trocarHistoria": "Trocar de história",
+    "fase": "Fase {n}",
+    "bonus": "Bônus",
+    "conteudoExtra": "Conteúdo extra",
+    "bloqueada": "Bloqueada",
+    "bloqueadaDica": "Conclua a fase anterior para liberar.",
+    "bonusBloqueado": "Conclua a fase 10 para liberar.",
+    "concluida": "Concluída",
+    "disponivel": "Disponível",
+    "jogar": "Jogar",
+    "jogarDeNovo": "Jogar de novo",
+    "conceitos": {
+      "anomalias": "Anomalias",
+      "1FN": "1FN",
+      "DF": "Dependências funcionais",
+      "2FN": "2FN",
+      "3FN": "3FN",
+      "integrado": "Desafio integrado",
+      "FNBC": "FNBC"
+    }
+  },
+  "fase": {
+    "voltarMapa": "Mapa",
+    "dica": "Dica",
+    "dicas": "Dicas ({usadas}/{total})",
+    "semMaisDicas": "Você já viu todas as dicas desta fase.",
+    "dicaTitulo": "Dica {n}",
+    "missao": "Missão",
+    "regras": "Regras de negócio",
+    "regrasAjuda": "As dependências funcionais saem destas regras, não da coincidência dos dados.",
+    "tabela": "Tabela {nome}",
+    "tabelaAtomica": "Tabela {nome} depois da 1FN",
+    "linha": "Linha",
+    "vazio": "(vazio)",
+    "etapaDe": "Etapa {n} de {total}",
+    "conversa": "Conversa",
+    "falaDe": "{nome} diz:",
+    "verificar": "Verificar",
+    "maisErros": "E mais {n} problema(s). Corrija este primeiro.",
+    "concluida": "Fase concluída!",
+    "proximaFase": "Próxima fase",
+    "voltarAoMapa": "Voltar ao mapa",
+    "tempo": "Tempo: {min} min",
+    "resumoTentativas": "Tentativas: {tentativas} - Dicas usadas: {dicas}",
+    "refazer": "Recomeçar esta fase",
+    "refazerConfirma": "Apagar o que você fez nesta fase e começar de novo?"
+  },
+  "etapas": {
+    "anomalias": {
+      "nome": "Anomalias",
+      "instrucao": "Responda cada pergunta: marque na tabela o que ela pede e escolha o tipo de anomalia."
+    },
+    "atomizacao": {
+      "nome": "Atomizar (1FN)",
+      "instrucao": "Classifique cada coluna. Na 1FN, cada célula guarda um único valor indivisível."
+    },
+    "dependencias": {
+      "nome": "Dependências funcionais",
+      "instrucao": "Monte as dependências funcionais (determinante → dependentes) a partir das regras de negócio. Vale qualquer conjunto equivalente."
+    },
+    "decomposicao": {
+      "nome": "Decompor e validar",
+      "instrucao": "Crie tabelas, coloque os atributos, marque as chaves primárias (PK) e estrangeiras (FK) e valide."
+    }
+  },
+  "anomalias": {
+    "pergunta": "Pergunta {n} de {total}",
+    "tipoPergunta": "Que tipo de anomalia é essa?",
+    "tipos": { "insercao": "Inserção", "atualizacao": "Atualização", "exclusao": "Exclusão" },
+    "selecao": {
+      "celulas": "Clique nas células da tabela para marcar (ou desmarcar).",
+      "linhas": "Clique no número da linha para marcar (ou desmarcar).",
+      "colunas": "Clique no nome da coluna para marcar (ou desmarcar)."
+    },
+    "marcados": "Marcados: {n}",
+    "limpar": "Limpar marcações",
+    "certo": "Isso mesmo!",
+    "proximaPergunta": "Próxima pergunta",
+    "marcarCelula": "Marcar célula {coluna} da linha {linha}",
+    "marcarLinha": "Marcar linha {linha}",
+    "marcarColuna": "Marcar coluna {coluna}"
+  },
+  "atomizacao": {
+    "classificar": "Tipo da coluna {coluna}",
+    "opcoes": {
+      "atomico": "Atômico",
+      "composto": "Composto",
+      "multivalorado": "Multivalorado",
+      "grupo": "Grupo repetido"
+    },
+    "legenda": "Composto: junta partes diferentes de uma informação. Multivalorado: uma lista de valores do mesmo tipo. Grupo repetido: colunas numeradas que repetem a mesma informação.",
+    "certo": "Perfeito! Veja a tabela atômica: cada valor da lista virou uma linha e cada parte virou uma coluna."
+  },
+  "dependencias": {
+    "determinante": "Determinante (lado esquerdo)",
+    "dependentes": "Dependentes (lado direito)",
+    "adicionar": "Adicionar dependência",
+    "limparSelecao": "Limpar seleção",
+    "suas": "Suas dependências",
+    "nenhuma": "Nenhuma dependência ainda. Escolha atributos dos dois lados e clique em \"Adicionar dependência\".",
+    "remover": "Remover {df}",
+    "previa": "Prévia: {df}",
+    "previaVazia": "Escolha o determinante e os dependentes.",
+    "adicionada": "Dependência {df} adicionada.",
+    "repetida": "Essa dependência já está na lista.",
+    "certo": "Dependências corretas! Você encontrou um conjunto equivalente ao das regras.",
+    "anuncioAlternar": "{atributo} {estado} no {lado}.",
+    "marcado": "marcado",
+    "desmarcado": "desmarcado"
+  },
+  "decomposicao": {
+    "atributos": "Atributos",
+    "atributosAjuda": "Arraste um atributo para uma tabela. Sem mouse: clique (ou Enter) no atributo e depois em \"Colocar aqui\" na tabela. O mesmo atributo pode ir para várias tabelas.",
+    "usos": "em {n} tabela(s)",
+    "naoUsado": "ainda sem tabela",
+    "novaTabela": "Nova tabela",
+    "nomeTabela": "Nome da tabela",
+    "nomePadrao": "tabela_{n}",
+    "removerTabela": "Remover tabela {tabela}",
+    "colocarAqui": "Colocar aqui",
+    "colocarAquiRotulo": "Colocar {atributo} na tabela {tabela}",
+    "soltarAqui": "Solte atributos aqui",
+    "pk": "PK",
+    "pkRotulo": "{atributo} faz parte da chave primária",
+    "fk": "FK",
+    "fkRotulo": "Chave estrangeira de {atributo}",
+    "fkNenhuma": "sem FK",
+    "fkPara": "→ {tabela}",
+    "removerAtributo": "Tirar {atributo} da tabela {tabela}",
+    "selecionado": "{atributo} selecionado. Escolha a tabela de destino.",
+    "cancelarSelecao": "Cancelar seleção",
+    "colocado": "{atributo} colocado na tabela {tabela}.",
+    "movido": "{atributo} movido para a tabela {tabela}.",
+    "jaEsta": "{atributo} já está na tabela {tabela}.",
+    "removido": "{atributo} tirado da tabela {tabela}.",
+    "validar": "Validar decomposição",
+    "semTabelas": "Nenhuma tabela ainda. Clique em \"Nova tabela\".",
+    "certo": "Decomposição válida!",
+    "formaAlcancada": "Todas as tabelas estão pelo menos na {forma}. A junção é sem perda{preservacao}.",
+    "comPreservacao": " e as dependências foram preservadas",
+    "acimaDoAlvo": "Bônus: sua solução já está na {forma}, acima do que a fase pedia.",
+    "sql": "SQL gerado a partir da sua decomposição",
+    "sqlAjuda": "Ponte para o SQL Planet: estes são os CREATE TABLE das suas tabelas.",
+    "tipos": "Tipos simples: INTEGER, VARCHAR(100), DATE, TIME e DECIMAL."
+  },
+  "erros": {
+    "anomalia_faltando": "Falta marcar {n} item(ns) que fazem parte dessa anomalia.",
+    "anomalia_sobrando": "Você marcou {n} item(ns) que não fazem parte dessa anomalia.",
+    "anomalia_tipo": "O tipo de anomalia não é esse. O problema aparece ao inserir, ao alterar ou ao apagar dados?",
+    "fn1_composto_faltando": "Ainda há um atributo composto sem marcar: uma coluna que junta partes diferentes de uma informação num só valor.",
+    "fn1_multivalorado_faltando": "Ainda há um atributo multivalorado sem marcar: uma célula com uma lista de valores do mesmo tipo.",
+    "fn1_grupo_faltando": "Ainda há colunas de um grupo repetido sem marcar: colunas numeradas que repetem a mesma informação.",
+    "fn1_marcacao_errada": "A coluna {coluna} não é \"{marcado}\".",
+    "df_nenhuma": "Monte pelo menos uma dependência funcional.",
+    "df_vazia": "Toda dependência precisa de pelo menos um atributo de cada lado.",
+    "df_trivial": "{df} é trivial: o lado direito já está no esquerdo. Isso sempre vale e não conta como descoberta.",
+    "df_falsa": "{df} não vale: nenhuma regra de negócio garante isso. Os dados de exemplo podem ser coincidência.",
+    "df_falsa_dados": "{df} não vale: nas linhas {linha1} e {linha2}, {de} é igual, mas {atributo} muda.",
+    "df_faltando": "Ainda falta descobrir do que {atributo} depende.",
+    "nenhuma_tabela": "Crie pelo menos uma tabela.",
+    "nome_invalido": "O nome \"{tabela}\" não serve: use letras minúsculas sem acento, números e _, começando com letra.",
+    "nome_repetido": "Há duas tabelas chamadas {tabela}.",
+    "tabela_vazia": "A tabela {tabela} está vazia.",
+    "atributo_faltando": "O atributo {atributo} não está em nenhuma tabela. Numa decomposição, nenhuma informação pode sumir.",
+    "pk_ausente": "A tabela {tabela} não tem chave primária. Marque PK nos atributos que identificam cada linha.",
+    "pk_nao_identifica": "A chave primária de {tabela} não identifica cada linha: duas linhas diferentes poderiam ter a mesma chave.",
+    "pk_nao_minima": "A chave primária de {tabela} tem atributo sobrando: dá para tirar algum e ela continua identificando cada linha.",
+    "tabela_contida": "Todos os atributos de {tabela} já estão em {outra}. Essa tabela não acrescenta nada.",
+    "fn2_parcial": "Na tabela {tabela}, o atributo {atributo} depende só de parte da chave (dependência parcial). Isso viola a 2FN.",
+    "fn3_transitiva": "Na tabela {tabela}, o atributo {atributo} depende de outro atributo que não é chave (dependência transitiva). Isso viola a 3FN.",
+    "fnbc": "Na tabela {tabela}, há um determinante que não é chave da tabela: ele decide o valor de {atributo}. Isso viola a FNBC.",
+    "juncao_com_perda": "Juntando as tabelas de volta, aparecem linhas que não existiam (junção com perda). As tabelas precisam se ligar por atributos que sejam chave de alguma delas.",
+    "juncao_com_perda_amostra": "Com os dados de exemplo, a junção gera {reconstruidas} linhas, mas a tabela original tem {original}.",
+    "dependencia_perdida": "A dependência {df} se perdeu: nenhuma tabela (nem a combinação delas) garante mais essa regra.",
+    "fk_invalida": "A chave estrangeira de {tabela} para {referencia} não confere: ela precisa ter exatamente os atributos da chave primária de {referencia}.",
+    "fk_ausente": "A tabela {tabela} contém a chave primária de {referencia}, mas não declara a chave estrangeira."
+  },
+  "menu": {
+    "exportarTitulo": "Exportar progresso",
+    "exportarTexto": "Copie este código e guarde onde quiser (um e-mail para você mesmo, um arquivo de texto). Ele traz o progresso das duas histórias.",
+    "importarTitulo": "Importar progresso",
+    "importarTexto": "Cole o código exportado. O progresso atual será substituído.",
+    "importarCampo": "Código de progresso",
+    "importarBotao": "Importar",
+    "importado": "Progresso importado!",
+    "codigoInvalido": "Código inválido. Confira se você copiou o código inteiro.",
+    "reiniciarTitulo": "Reiniciar",
+    "reiniciarTexto": "O que você quer apagar? Isso não pode ser desfeito (a não ser que você tenha exportado o progresso).",
+    "reiniciarHistoria": "Só a história \"{historia}\"",
+    "reiniciarTudo": "Tudo (as duas histórias)",
+    "reiniciado": "Progresso apagado.",
+    "comoJogarTitulo": "Como jogar",
+    "comoJogar": [
+      "Escolha uma história. As duas ensinam o mesmo conteúdo.",
+      "Cada fase traz uma tabela problemática, regras de negócio e dados de exemplo.",
+      "Nas fases 1 e 2, encontre as anomalias de inserção, atualização e exclusão.",
+      "Nas demais: atomize (1FN), marque as dependências funcionais e decomponha em novas tabelas, com chaves primárias e estrangeiras.",
+      "O jogo valida sua solução com algoritmos: aceita qualquer resposta correta, não só uma.",
+      "Ao errar, você vê qual regra foi violada. As dicas ajudam, e ficam registradas.",
+      "Tudo funciona com mouse, toque ou teclado (Tab, Enter e Esc)."
+    ],
+    "sobreTitulo": "Sobre o jogo",
+    "sobre": [
+      "Normaliza Aí é um jogo educacional para aprender normalização de bancos de dados relacionais: anomalias, dependências funcionais, 1FN, 2FN, 3FN e, como bônus, FNBC.",
+      "Desenvolvido por André Luiz França Batista, professor do Instituto Federal do Triângulo Mineiro (IFTM), campus Ituiutaba.",
+      "É o segundo jogo de uma série. O primeiro é o SQL Planet, para aprender SQL.",
+      "Código aberto, licença MIT. O progresso fica só no seu navegador."
+    ],
+    "linkSqlPlanet": "Jogar o SQL Planet",
+    "linkCodigo": "Código-fonte no GitHub"
+  },
+  "final": {
+    "titulo": "História concluída!",
+    "tempo": "Tempo total: {min} min",
+    "tentativas": "Tentativas de validação: {n}",
+    "dicas": "Dicas usadas: {n}",
+    "bonus": "Ainda tem a fase bônus (FNBC) liberada, se quiser ir além.",
+    "sqlPlanet": "Próximo passo: usar SQL nas tabelas que você projetou. Experimente o SQL Planet.",
+    "outraHistoria": "Jogar a outra história",
+    "verMapa": "Ver o mapa"
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "atomizacao": {
+    "ativacao": "composto",
+    "matricula1": "grupo",
+    "nome_tripulante1": "grupo",
+    "tarefa1": "grupo",
+    "matricula2": "grupo",
+    "nome_tripulante2": "grupo",
+    "tarefa2": "grupo"
+  },
+  "dependencias": [
+    [
+      {"de": ["cod_modulo"], "para": ["nome_modulo", "data_ativacao", "hora_ativacao", "cod_anel"]},
+      {"de": ["cod_anel"], "para": ["nome_anel"]},
+      {"de": ["matricula"], "para": ["nome_tripulante"]},
+      {"de": ["cod_modulo", "matricula"], "para": ["tarefa"]}
+    ]
+  ],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "modulo",
+          "atributos": ["cod_modulo", "nome_modulo", "data_ativacao", "hora_ativacao", "cod_anel"],
+          "pk": ["cod_modulo"],
+          "fks": [{"atributos": ["cod_anel"], "referencia": "anel"}]
+        },
+        {"nome": "anel", "atributos": ["cod_anel", "nome_anel"], "pk": ["cod_anel"], "fks": []},
+        {"nome": "tripulante", "atributos": ["matricula", "nome_tripulante"], "pk": ["matricula"], "fks": []},
+        {
+          "nome": "trabalho",
+          "atributos": ["cod_modulo", "matricula", "tarefa"],
+          "pk": ["cod_modulo", "matricula"],
+          "fks": [{"atributos": ["cod_modulo"], "referencia": "modulo"}, {"atributos": ["matricula"], "referencia": "tripulante"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "atomizacao", "erro": "fn1_grupo_faltando", "resposta": {"ativacao": "composto"}},
+    {
+      "etapa": "dependencias",
+      "erro": "df_faltando",
+      "resposta": [
+        {"de": ["cod_modulo"], "para": ["nome_modulo", "data_ativacao", "hora_ativacao", "cod_anel"]},
+        {"de": ["cod_anel"], "para": ["nome_anel"]},
+        {"de": ["matricula"], "para": ["nome_tripulante"]}
+      ]
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fn2_parcial",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "tudo",
+            "atributos": ["cod_modulo", "nome_modulo", "data_ativacao", "hora_ativacao", "cod_anel", "nome_anel", "matricula", "nome_tripulante", "tarefa"],
+            "pk": ["cod_modulo", "matricula"],
+            "fks": []
+          }
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fn3_transitiva",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "modulo",
+            "atributos": ["cod_modulo", "nome_modulo", "data_ativacao", "hora_ativacao", "cod_anel", "nome_anel"],
+            "pk": ["cod_modulo"],
+            "fks": []
+          },
+          {"nome": "tripulante", "atributos": ["matricula", "nome_tripulante"], "pk": ["matricula"], "fks": []},
+          {
+            "nome": "trabalho",
+            "atributos": ["cod_modulo", "matricula", "tarefa"],
+            "pk": ["cod_modulo", "matricula"],
+            "fks": [{"atributos": ["cod_modulo"], "referencia": "modulo"}, {"atributos": ["matricula"], "referencia": "tripulante"}]
+          }
+        ]
+      }
+    }
+  ]
+}

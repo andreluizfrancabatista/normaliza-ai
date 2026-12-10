@@ -1,0 +1,78 @@
+{
+  "id": "detetive-02",
+  "historia": "detetive",
+  "numero": 2,
+  "conceito": "anomalias",
+  "etapas": ["anomalias"],
+  "tabela": {
+    "nome": "hospedagem",
+    "colunas": [
+      {"id": "num_registro", "tipo": "inteiro"},
+      {"id": "data_entrada", "tipo": "data"},
+      {"id": "hospede", "tipo": "texto"},
+      {"id": "quarto", "tipo": "inteiro"},
+      {"id": "andar", "tipo": "inteiro"},
+      {"id": "diaria", "tipo": "decimal"}
+    ]
+  },
+  "linhas": [
+    {"num_registro": 1, "data_entrada": "2026-03-01", "hospede": "Clara Moura", "quarto": 204, "andar": 2, "diaria": 200},
+    {"num_registro": 2, "data_entrada": "2026-03-01", "hospede": "Bento Vidal", "quarto": 101, "andar": 1, "diaria": 150},
+    {"num_registro": 3, "data_entrada": "2026-03-02", "hospede": "Dario Fontes", "quarto": 204, "andar": 2, "diaria": 200},
+    {"num_registro": 4, "data_entrada": "2026-03-02", "hospede": "Elisa Prado", "quarto": 310, "andar": 3, "diaria": 300},
+    {"num_registro": 5, "data_entrada": "2026-03-03", "hospede": "Clara Moura", "quarto": 204, "andar": 2, "diaria": 200}
+  ],
+  "anomalias": [
+    {"id": "q1", "tipo": "insercao", "selecao": "colunas", "esperado": ["num_registro", "data_entrada", "hospede"]},
+    {"id": "q2", "tipo": "atualizacao", "selecao": "celulas", "esperado": [[0, "diaria"], [2, "diaria"], [4, "diaria"]]},
+    {"id": "q3", "tipo": "exclusao", "selecao": "linhas", "esperado": [1]}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 2: O quarto que não existia",
+      "resumo": "O hotel só sabe que um quarto existe se alguém dormir nele.",
+      "missao": "Descubra as três anomalias do registro de hospedagem.",
+      "falas": [
+        {
+          "quem": "tito",
+          "expressao": "neutro",
+          "texto": "O gerente do hotel mandou o registro de hospedagem. Ele jura que o quarto 305 existe, mas não está no livro."
+        },
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Talvez o quarto não exista. Ou talvez o livro não saiba guardar um quarto vazio."}
+      ],
+      "regras": [
+        "Cada registro de hospedagem tem um número único.",
+        "Cada quarto fica em um único andar e tem um único valor de diária.",
+        "Um quarto pode receber vários hóspedes, em datas diferentes."
+      ],
+      "anomalias": {
+        "q1": {
+          "pergunta": "O gerente quer cadastrar o quarto 305 (3º andar, diária 280), que ainda não recebeu ninguém. Marque as colunas que ficariam sem valor nessa linha nova.",
+          "explicacao": "Sem hóspede, não há número de registro, data nem nome. E o número de registro é justamente o que identifica a linha. Não dá para guardar o quarto sozinho: anomalia de inserção."
+        },
+        "q2": {
+          "pergunta": "A diária do quarto 204 subiu para 250. Marque as células que precisam mudar.",
+          "explicacao": "O preço do quarto 204 está repetido em toda hospedagem nesse quarto. Esquecer uma célula cria dois preços para o mesmo quarto: anomalia de atualização."
+        },
+        "q3": {
+          "pergunta": "Bento fez checkout e a gerência apagou o registro dele. Qual linha levava junto a única informação sobre o quarto 101?",
+          "explicacao": "O andar e a diária do quarto 101 só existiam na hospedagem de Bento. Apagou a hospedagem, sumiu o quarto: anomalia de exclusão."
+        }
+      },
+      "dicas": [
+        "Pense em que fato cada pergunta tenta guardar, alterar ou apagar: o hóspede ou o quarto?",
+        "Na primeira pergunta, imagine a linha nova: quais colunas você conseguiria preencher só com os dados do quarto?",
+        "Na segunda pergunta, conte em quantas linhas aparece o quarto 204."
+      ],
+      "conclusao": [
+        {
+          "quem": "lupa",
+          "expressao": "comemorando",
+          "texto": "Inserção, atualização e exclusão. As três anomalias têm a mesma causa: dois assuntos, hóspede e quarto, espremidos na mesma tabela."
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "Então é só separar os assuntos?"},
+        {"quem": "lupa", "expressao": "neutro", "texto": "É aí que entra a normalização, Tito. Pegue um café. Vai ser uma longa investigação."}
+      ]
+    }
+  }
+}

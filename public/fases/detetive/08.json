@@ -1,0 +1,65 @@
+{
+  "id": "detetive-08",
+  "historia": "detetive",
+  "numero": 8,
+  "conceito": "3FN",
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "3FN",
+  "tabela": {
+    "nome": "suspeito",
+    "colunas": [
+      {"id": "id_suspeito", "tipo": "inteiro"},
+      {"id": "nome", "tipo": "texto"},
+      {"id": "cod_bairro", "tipo": "texto"},
+      {"id": "nome_bairro", "tipo": "texto"},
+      {"id": "delegacia", "tipo": "texto"}
+    ]
+  },
+  "dependencias": [{"de": ["id_suspeito"], "para": ["nome", "cod_bairro"]}, {"de": ["cod_bairro"], "para": ["nome_bairro", "delegacia"]}],
+  "linhas": [
+    {"id_suspeito": 1, "nome": "Bento Vidal", "cod_bairro": "B1", "nome_bairro": "Acácias", "delegacia": "1ª DP"},
+    {"id_suspeito": 2, "nome": "Clara Moura", "cod_bairro": "B2", "nome_bairro": "Centro", "delegacia": "2ª DP"},
+    {"id_suspeito": 3, "nome": "Dario Fontes", "cod_bairro": "B1", "nome_bairro": "Acácias", "delegacia": "1ª DP"},
+    {"id_suspeito": 4, "nome": "Elisa Prado", "cod_bairro": "B3", "nome_bairro": "Porto", "delegacia": "2ª DP"}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 8: O bairro que dependia do suspeito",
+      "resumo": "Uma dependência transitiva: suspeito → bairro → delegacia.",
+      "missao": "Leve a tabela de suspeitos para a 3FN.",
+      "falas": [
+        {
+          "quem": "tito",
+          "expressao": "neutro",
+          "texto": "Juntei o bairro e a delegacia responsável na ficha de cada suspeito. Assim fica tudo à mão."
+        },
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Se a delegacia do bairro Acácias mudar, quantas fichas você vai corrigir?"},
+        {"quem": "tito", "expressao": "neutro", "texto": "Uma por morador. Ah."},
+        {
+          "quem": "lupa",
+          "expressao": "neutro",
+          "texto": "A delegacia não depende do suspeito. Depende do bairro, que depende do suspeito. Dependência transitiva."
+        }
+      ],
+      "regras": [
+        "Cada suspeito tem um ID único, um nome e mora em um único bairro.",
+        "Cada bairro tem um código único, um nome e é atendido por uma única delegacia.",
+        "Uma delegacia pode atender vários bairros."
+      ],
+      "dicas": [
+        "A tabela já está na 2FN: a chave tem um atributo só. O problema agora é outro.",
+        "Há atributos que dependem de um atributo que não é chave. Qual atributo \"intermediário\" determina outros?",
+        "Leve o bairro e o que depende dele para uma tabela própria e deixe o código do bairro na tabela de suspeitos, como chave estrangeira."
+      ],
+      "conclusao": [
+        {"quem": "lupa", "expressao": "comemorando", "texto": "Cada bairro aparece uma vez. Mudou a delegacia, muda uma célula."},
+        {
+          "quem": "lupa",
+          "expressao": "pensativo",
+          "texto": "E agora vejo melhor: Bento e Dario moram no mesmo bairro. E dividem um telefone. Coincidência?"
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "Na nossa profissão, coincidência é só uma pista que ainda não foi normalizada."}
+      ]
+    }
+  }
+}

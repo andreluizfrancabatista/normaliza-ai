@@ -1,0 +1,77 @@
+{
+  "dependencias": [
+    [
+      {"de": ["num_caso"], "para": ["titulo_caso"]},
+      {"de": ["cod_evidencia"], "para": ["descricao_evidencia"]},
+      {"de": ["num_caso", "cod_evidencia"], "para": ["resultado"]}
+    ]
+  ],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {"nome": "caso", "atributos": ["num_caso", "titulo_caso"], "pk": ["num_caso"], "fks": []},
+        {"nome": "evidencia", "atributos": ["cod_evidencia", "descricao_evidencia"], "pk": ["cod_evidencia"], "fks": []},
+        {
+          "nome": "analise",
+          "atributos": ["num_caso", "cod_evidencia", "resultado"],
+          "pk": ["num_caso", "cod_evidencia"],
+          "fks": [{"atributos": ["num_caso"], "referencia": "caso"}, {"atributos": ["cod_evidencia"], "referencia": "evidencia"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {
+      "etapa": "dependencias",
+      "erro": "df_faltando",
+      "resposta": [{"de": ["num_caso"], "para": ["titulo_caso"]}, {"de": ["num_caso", "cod_evidencia"], "para": ["resultado"]}]
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fn2_parcial",
+      "resposta": {
+        "tabelas": [
+          {"nome": "caso", "atributos": ["num_caso", "titulo_caso"], "pk": ["num_caso"], "fks": []},
+          {
+            "nome": "analise",
+            "atributos": ["num_caso", "cod_evidencia", "descricao_evidencia", "resultado"],
+            "pk": ["num_caso", "cod_evidencia"],
+            "fks": [{"atributos": ["num_caso"], "referencia": "caso"}]
+          }
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "pk_nao_minima",
+      "resposta": {
+        "tabelas": [
+          {"nome": "caso", "atributos": ["num_caso", "titulo_caso"], "pk": ["num_caso"], "fks": []},
+          {"nome": "evidencia", "atributos": ["cod_evidencia", "descricao_evidencia"], "pk": ["cod_evidencia", "descricao_evidencia"], "fks": []},
+          {
+            "nome": "analise",
+            "atributos": ["num_caso", "cod_evidencia", "resultado"],
+            "pk": ["num_caso", "cod_evidencia"],
+            "fks": [{"atributos": ["num_caso"], "referencia": "caso"}]
+          }
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fk_invalida",
+      "resposta": {
+        "tabelas": [
+          {"nome": "caso", "atributos": ["num_caso", "titulo_caso"], "pk": ["num_caso"], "fks": []},
+          {"nome": "evidencia", "atributos": ["cod_evidencia", "descricao_evidencia"], "pk": ["cod_evidencia"], "fks": []},
+          {
+            "nome": "analise",
+            "atributos": ["num_caso", "cod_evidencia", "resultado"],
+            "pk": ["num_caso", "cod_evidencia"],
+            "fks": [{"atributos": ["num_caso", "cod_evidencia"], "referencia": "caso"}, {"atributos": ["cod_evidencia"], "referencia": "evidencia"}]
+          }
+        ]
+      }
+    }
+  ]
+}

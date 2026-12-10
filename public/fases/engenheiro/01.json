@@ -1,0 +1,80 @@
+{
+  "id": "engenheiro-01",
+  "historia": "engenheiro",
+  "numero": 1,
+  "conceito": "anomalias",
+  "etapas": ["anomalias"],
+  "tabela": {
+    "nome": "entrega",
+    "colunas": [
+      {"id": "num_entrega", "tipo": "inteiro"},
+      {"id": "data", "tipo": "data"},
+      {"id": "item", "tipo": "texto"},
+      {"id": "fornecedor", "tipo": "texto"},
+      {"id": "contato_fornecedor", "tipo": "texto"},
+      {"id": "quantidade", "tipo": "inteiro"}
+    ]
+  },
+  "linhas": [
+    {"num_entrega": 1, "data": "2026-03-01", "item": "água", "fornecedor": "Vale Cristal Ltda", "contato_fornecedor": "canal 7", "quantidade": 300},
+    {"num_entrega": 2, "data": "2026-03-01", "item": "oxigênio", "fornecedor": "AeroNova", "contato_fornecedor": "canal 3", "quantidade": 50},
+    {"num_entrega": 3, "data": "2026-03-02", "item": "ração", "fornecedor": "Vale Cristal Ltda", "contato_fornecedor": "canal 7", "quantidade": 120},
+    {"num_entrega": 4, "data": "2026-03-03", "item": "água", "fornecedor": "Vale Cristal Ltda", "contato_fornecedor": "canal 9", "quantidade": 200},
+    {"num_entrega": 5, "data": "2026-03-04", "item": "filtro de ar", "fornecedor": "Kalyx Peças", "contato_fornecedor": "canal 5", "quantidade": 10}
+  ],
+  "anomalias": [
+    {
+      "id": "q1",
+      "tipo": "atualizacao",
+      "selecao": "celulas",
+      "esperado": [[0, "contato_fornecedor"], [2, "contato_fornecedor"], [3, "contato_fornecedor"]]
+    },
+    {"id": "q2", "tipo": "exclusao", "selecao": "linhas", "esperado": [4]}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 1: Suprimentos em curto-circuito",
+      "resumo": "Um fornecedor com dois canais de rádio. Qual atende?",
+      "missao": "Encontre as anomalias no registro de entregas.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Bem-vindo à Colônia Vega-3, engenheiro. Eu sou ORBI, a IA da colônia. Temos 37 falhas abertas. Sorria."
+        },
+        {"quem": "ravi", "expressao": "frustrado", "texto": "Trinta e sete? Por onde eu começo?"},
+        {"quem": "orbi", "expressao": "neutro", "texto": "Pelos suprimentos. Chamei o fornecedor de água no canal 9 e atendeu uma pizzaria."},
+        {"quem": "ravi", "expressao": "pensativo", "texto": "Deixa eu ver esse registro de entregas."}
+      ],
+      "regras": [
+        "Cada entrega tem um número único.",
+        "Cada fornecedor tem um único canal de contato.",
+        "O canal do fornecedor é repetido em todas as entregas dele."
+      ],
+      "anomalias": {
+        "q1": {
+          "pergunta": "A Vale Cristal Ltda aparece com dois canais. Marque TODAS as células que precisariam ser corrigidas juntas para o contato dela ficar coerente.",
+          "explicacao": "O canal da Vale Cristal está repetido em três entregas, e alguém atualizou só uma. Agora o banco se contradiz: anomalia de atualização."
+        },
+        "q2": {
+          "pergunta": "A entrega de filtros foi cancelada e apagada. Que linha, se for apagada, faz a colônia esquecer como falar com a Kalyx Peças?",
+          "explicacao": "O contato da Kalyx Peças só existia naquela entrega. Apagou a entrega, perdeu o fornecedor: anomalia de exclusão."
+        }
+      },
+      "dicas": [
+        "Procure o fornecedor que aparece em mais de uma linha.",
+        "Uma anomalia de atualização acontece quando o mesmo fato está repetido e só uma parte das cópias é alterada.",
+        "Na segunda pergunta, conte em quantas linhas a Kalyx Peças aparece."
+      ],
+      "conclusao": [
+        {
+          "quem": "ravi",
+          "expressao": "comemorando",
+          "texto": "Entendi. O contato do fornecedor viaja de carona em cada entrega. Quando uma cópia muda, as outras ficam para trás."
+        },
+        {"quem": "orbi", "expressao": "neutro", "texto": "Então a pizzaria não é culpa minha. Que alívio. Faltam 36 falhas."},
+        {"quem": "ravi", "expressao": "pensativo", "texto": "O problema está no projeto do banco. Vamos atacar a raiz."}
+      ]
+    }
+  }
+}

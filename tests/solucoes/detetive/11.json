@@ -1,0 +1,34 @@
+{
+  "dependencias": [[{"de": ["id_suspeito", "especialidade"], "para": ["advogado"]}, {"de": ["advogado"], "para": ["especialidade"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {"nome": "advogado", "atributos": ["advogado", "especialidade"], "pk": ["advogado"], "fks": []},
+        {
+          "nome": "defesa",
+          "atributos": ["id_suspeito", "advogado"],
+          "pk": ["id_suspeito", "advogado"],
+          "fks": [{"atributos": ["advogado"], "referencia": "advogado"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["especialidade"], "para": ["advogado"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "fnbc",
+      "resposta": {"tabelas": [{"nome": "defesa", "atributos": ["id_suspeito", "especialidade", "advogado"], "pk": ["id_suspeito", "especialidade"], "fks": []}]}
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "juncao_com_perda",
+      "resposta": {
+        "tabelas": [
+          {"nome": "advogado", "atributos": ["advogado", "especialidade"], "pk": ["advogado"], "fks": []},
+          {"nome": "defesa", "atributos": ["id_suspeito", "especialidade"], "pk": ["id_suspeito", "especialidade"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

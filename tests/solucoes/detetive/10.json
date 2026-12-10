@@ -1,0 +1,88 @@
+{
+  "atomizacao": {
+    "abertura": "composto",
+    "id_suspeito1": "grupo",
+    "nome_suspeito1": "grupo",
+    "alibi1": "grupo",
+    "id_suspeito2": "grupo",
+    "nome_suspeito2": "grupo",
+    "alibi2": "grupo"
+  },
+  "dependencias": [
+    [
+      {"de": ["num_caso"], "para": ["titulo", "data_abertura", "hora_abertura", "cod_distrito"]},
+      {"de": ["cod_distrito"], "para": ["nome_distrito"]},
+      {"de": ["id_suspeito"], "para": ["nome_suspeito"]},
+      {"de": ["num_caso", "id_suspeito"], "para": ["alibi"]}
+    ]
+  ],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "caso",
+          "atributos": ["num_caso", "titulo", "data_abertura", "hora_abertura", "cod_distrito"],
+          "pk": ["num_caso"],
+          "fks": [{"atributos": ["cod_distrito"], "referencia": "distrito"}]
+        },
+        {"nome": "distrito", "atributos": ["cod_distrito", "nome_distrito"], "pk": ["cod_distrito"], "fks": []},
+        {"nome": "suspeito", "atributos": ["id_suspeito", "nome_suspeito"], "pk": ["id_suspeito"], "fks": []},
+        {
+          "nome": "envolvimento",
+          "atributos": ["num_caso", "id_suspeito", "alibi"],
+          "pk": ["num_caso", "id_suspeito"],
+          "fks": [{"atributos": ["num_caso"], "referencia": "caso"}, {"atributos": ["id_suspeito"], "referencia": "suspeito"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {
+      "etapa": "atomizacao",
+      "erro": "fn1_composto_faltando",
+      "resposta": {"id_suspeito1": "grupo", "nome_suspeito1": "grupo", "alibi1": "grupo", "id_suspeito2": "grupo", "nome_suspeito2": "grupo", "alibi2": "grupo"}
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fn2_parcial",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "caso",
+            "atributos": ["num_caso", "titulo", "data_abertura", "hora_abertura", "cod_distrito"],
+            "pk": ["num_caso"],
+            "fks": [{"atributos": ["cod_distrito"], "referencia": "distrito"}]
+          },
+          {"nome": "distrito", "atributos": ["cod_distrito", "nome_distrito"], "pk": ["cod_distrito"], "fks": []},
+          {
+            "nome": "envolvimento",
+            "atributos": ["num_caso", "id_suspeito", "nome_suspeito", "alibi"],
+            "pk": ["num_caso", "id_suspeito"],
+            "fks": [{"atributos": ["num_caso"], "referencia": "caso"}]
+          }
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fn3_transitiva",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "caso",
+            "atributos": ["num_caso", "titulo", "data_abertura", "hora_abertura", "cod_distrito", "nome_distrito"],
+            "pk": ["num_caso"],
+            "fks": []
+          },
+          {"nome": "suspeito", "atributos": ["id_suspeito", "nome_suspeito"], "pk": ["id_suspeito"], "fks": []},
+          {
+            "nome": "envolvimento",
+            "atributos": ["num_caso", "id_suspeito", "alibi"],
+            "pk": ["num_caso", "id_suspeito"],
+            "fks": [{"atributos": ["num_caso"], "referencia": "caso"}, {"atributos": ["id_suspeito"], "referencia": "suspeito"}]
+          }
+        ]
+      }
+    }
+  ]
+}

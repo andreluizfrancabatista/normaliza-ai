@@ -1,0 +1,62 @@
+{
+  "dependencias": [
+    [
+      {"de": ["num_caso"], "para": ["titulo", "mat_detetive"]},
+      {"de": ["mat_detetive"], "para": ["nome_detetive", "cod_distrito"]},
+      {"de": ["cod_distrito"], "para": ["nome_distrito"]}
+    ]
+  ],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "caso",
+          "atributos": ["num_caso", "titulo", "mat_detetive"],
+          "pk": ["num_caso"],
+          "fks": [{"atributos": ["mat_detetive"], "referencia": "detetive"}]
+        },
+        {
+          "nome": "detetive",
+          "atributos": ["mat_detetive", "nome_detetive", "cod_distrito"],
+          "pk": ["mat_detetive"],
+          "fks": [{"atributos": ["cod_distrito"], "referencia": "distrito"}]
+        },
+        {"nome": "distrito", "atributos": ["cod_distrito", "nome_distrito"], "pk": ["cod_distrito"], "fks": []}
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "dependencias", "erro": "df_falsa", "resposta": [{"de": ["nome_distrito"], "para": ["cod_distrito"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "fn3_transitiva",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "caso",
+            "atributos": ["num_caso", "titulo", "mat_detetive"],
+            "pk": ["num_caso"],
+            "fks": [{"atributos": ["mat_detetive"], "referencia": "detetive"}]
+          },
+          {"nome": "detetive", "atributos": ["mat_detetive", "nome_detetive", "cod_distrito", "nome_distrito"], "pk": ["mat_detetive"], "fks": []}
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fk_ausente",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "caso",
+            "atributos": ["num_caso", "titulo", "mat_detetive"],
+            "pk": ["num_caso"],
+            "fks": [{"atributos": ["mat_detetive"], "referencia": "detetive"}]
+          },
+          {"nome": "detetive", "atributos": ["mat_detetive", "nome_detetive", "cod_distrito"], "pk": ["mat_detetive"], "fks": []},
+          {"nome": "distrito", "atributos": ["cod_distrito", "nome_distrito"], "pk": ["cod_distrito"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "dependencias": [
+    [
+      {"de": ["cod_reparo"], "para": ["data", "cod_peca"]},
+      {"de": ["cod_peca"], "para": ["nome_peca", "cod_fornecedor"]},
+      {"de": ["cod_fornecedor"], "para": ["nome_fornecedor"]}
+    ]
+  ],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "reparo",
+          "atributos": ["cod_reparo", "data", "cod_peca"],
+          "pk": ["cod_reparo"],
+          "fks": [{"atributos": ["cod_peca"], "referencia": "peca"}]
+        },
+        {
+          "nome": "peca",
+          "atributos": ["cod_peca", "nome_peca", "cod_fornecedor"],
+          "pk": ["cod_peca"],
+          "fks": [{"atributos": ["cod_fornecedor"], "referencia": "fornecedor"}]
+        },
+        {"nome": "fornecedor", "atributos": ["cod_fornecedor", "nome_fornecedor"], "pk": ["cod_fornecedor"], "fks": []}
+      ]
+    }
+  ],
+  "erradas": [
+    {
+      "etapa": "decomposicao",
+      "erro": "fn3_transitiva",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "reparo",
+            "atributos": ["cod_reparo", "data", "cod_peca"],
+            "pk": ["cod_reparo"],
+            "fks": [{"atributos": ["cod_peca"], "referencia": "peca"}]
+          },
+          {"nome": "peca", "atributos": ["cod_peca", "nome_peca", "cod_fornecedor", "nome_fornecedor"], "pk": ["cod_peca"], "fks": []}
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fk_invalida",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "reparo",
+            "atributos": ["cod_reparo", "data", "cod_peca"],
+            "pk": ["cod_reparo"],
+            "fks": [{"atributos": ["cod_peca"], "referencia": "fornecedor"}]
+          },
+          {
+            "nome": "peca",
+            "atributos": ["cod_peca", "nome_peca", "cod_fornecedor"],
+            "pk": ["cod_peca"],
+            "fks": [{"atributos": ["cod_fornecedor"], "referencia": "fornecedor"}]
+          },
+          {"nome": "fornecedor", "atributos": ["cod_fornecedor", "nome_fornecedor"], "pk": ["cod_fornecedor"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

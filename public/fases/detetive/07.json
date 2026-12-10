@@ -1,0 +1,84 @@
+{
+  "id": "detetive-07",
+  "historia": "detetive",
+  "numero": 7,
+  "conceito": "2FN",
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "2FN",
+  "tabela": {
+    "nome": "pericia",
+    "colunas": [
+      {"id": "num_caso", "tipo": "inteiro"},
+      {"id": "cod_evidencia", "tipo": "texto"},
+      {"id": "titulo_caso", "tipo": "texto"},
+      {"id": "descricao_evidencia", "tipo": "texto"},
+      {"id": "resultado", "tipo": "texto"}
+    ]
+  },
+  "dependencias": [
+    {"de": ["num_caso"], "para": ["titulo_caso"]},
+    {"de": ["cod_evidencia"], "para": ["descricao_evidencia"]},
+    {"de": ["num_caso", "cod_evidencia"], "para": ["resultado"]}
+  ],
+  "linhas": [
+    {"num_caso": 12, "cod_evidencia": "E1", "titulo_caso": "O colar sumido", "descricao_evidencia": "luva de couro", "resultado": "digitais de Bento"},
+    {"num_caso": 12, "cod_evidencia": "E2", "titulo_caso": "O colar sumido", "descricao_evidencia": "fio de pérola", "resultado": "pérola falsa!"},
+    {
+      "num_caso": 15,
+      "cod_evidencia": "E1",
+      "titulo_caso": "A bandeja fantasma",
+      "descricao_evidencia": "luva de couro",
+      "resultado": "fios de lã azul"
+    },
+    {
+      "num_caso": 15,
+      "cod_evidencia": "E4",
+      "titulo_caso": "A bandeja fantasma",
+      "descricao_evidencia": "bilhete rasgado",
+      "resultado": "letra de Dario"
+    },
+    {
+      "num_caso": 12,
+      "cod_evidencia": "E4",
+      "titulo_caso": "O colar sumido",
+      "descricao_evidencia": "bilhete rasgado",
+      "resultado": "menciona o quarto 204"
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 7: A luva que estava em dois casos",
+      "resumo": "Duas dependências parciais escondidas numa só tabela.",
+      "missao": "Leve a tabela de perícias para a 2FN.",
+      "falas": [
+        {"quem": "tito", "expressao": "neutro", "texto": "O laboratório mandou os laudos. Uma mesma evidência foi usada em dois casos!"},
+        {
+          "quem": "lupa",
+          "expressao": "pensativo",
+          "texto": "A luva de couro serve ao caso do colar e ao da bandeja. E a descrição dela se repete em cada laudo."
+        },
+        {"quem": "lupa", "expressao": "neutro", "texto": "Desta vez são duas pistas de dependência parcial. Atenção dobrada."}
+      ],
+      "regras": [
+        "Cada caso tem um número único e um título.",
+        "Cada evidência tem um código único e uma descrição.",
+        "Uma evidência pode ser analisada em vários casos, e cada caso pode ter várias evidências.",
+        "Cada análise (uma evidência num caso) tem um único resultado."
+      ],
+      "dicas": [
+        "A chave da tabela original tem dois atributos. Quais?",
+        "Há um atributo que depende só do caso, e outro que depende só da evidência.",
+        "O resultado precisa das duas partes da chave. Ele fica na tabela que liga caso e evidência."
+      ],
+      "conclusao": [
+        {"quem": "lupa", "expressao": "comemorando", "texto": "Casos, evidências e análises, cada um no seu lugar."},
+        {
+          "quem": "lupa",
+          "expressao": "pensativo",
+          "texto": "E o laudo diz: \"pérola falsa!\". O colar roubado era falso? Ou alguém trocou as pérolas?"
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "Ou as duas coisas. Detetive, esse caso tem mais camadas que lasanha."}
+      ]
+    }
+  }
+}

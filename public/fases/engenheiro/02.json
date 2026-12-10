@@ -1,0 +1,82 @@
+{
+  "id": "engenheiro-02",
+  "historia": "engenheiro",
+  "numero": 2,
+  "conceito": "anomalias",
+  "etapas": ["anomalias"],
+  "tabela": {
+    "nome": "ocupacao",
+    "colunas": [
+      {"id": "num_registro", "tipo": "inteiro"},
+      {"id": "data_entrada", "tipo": "data"},
+      {"id": "tripulante", "tipo": "texto"},
+      {"id": "modulo", "tipo": "texto"},
+      {"id": "anel", "tipo": "inteiro"},
+      {"id": "temperatura", "tipo": "inteiro"}
+    ]
+  },
+  "linhas": [
+    {"num_registro": 1, "data_entrada": "2026-03-01", "tripulante": "Yara Sol", "modulo": "M4", "anel": 2, "temperatura": 21},
+    {"num_registro": 2, "data_entrada": "2026-03-01", "tripulante": "Bruno Kepler", "modulo": "M1", "anel": 1, "temperatura": 18},
+    {"num_registro": 3, "data_entrada": "2026-03-02", "tripulante": "Tainá Lua", "modulo": "M4", "anel": 2, "temperatura": 21},
+    {"num_registro": 4, "data_entrada": "2026-03-02", "tripulante": "Omar Vega", "modulo": "M7", "anel": 3, "temperatura": 24},
+    {"num_registro": 5, "data_entrada": "2026-03-03", "tripulante": "Lia Cometa", "modulo": "M4", "anel": 2, "temperatura": 21}
+  ],
+  "anomalias": [
+    {"id": "q1", "tipo": "insercao", "selecao": "colunas", "esperado": ["num_registro", "data_entrada", "tripulante"]},
+    {"id": "q2", "tipo": "atualizacao", "selecao": "celulas", "esperado": [[0, "temperatura"], [2, "temperatura"], [4, "temperatura"]]},
+    {"id": "q3", "tipo": "exclusao", "selecao": "linhas", "esperado": [1]}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 2: O módulo fantasma",
+      "resumo": "A colônia só sabe que um módulo existe se alguém morar nele.",
+      "missao": "Descubra as três anomalias do registro de ocupação.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "O módulo M9 ficou pronto ontem. Mas no meu banco ele não existe. Estou começando a duvidar da minha própria memória."
+        },
+        {
+          "quem": "ravi",
+          "expressao": "pensativo",
+          "texto": "Talvez o banco só saiba guardar módulos ocupados. Vamos investigar o registro de ocupação."
+        }
+      ],
+      "regras": [
+        "Cada registro de ocupação tem um número único.",
+        "Cada módulo fica em um único anel da colônia e tem uma única temperatura programada.",
+        "Um módulo pode abrigar vários tripulantes."
+      ],
+      "anomalias": {
+        "q1": {
+          "pergunta": "O módulo M9 (anel 3, 20 graus) está pronto, mas ainda não tem ninguém morando nele. Marque as colunas que ficariam sem valor numa linha nova para ele.",
+          "explicacao": "Sem tripulante, não há número de registro, data nem nome. E o número de registro identifica a linha. O módulo não consegue existir sozinho: anomalia de inserção."
+        },
+        "q2": {
+          "pergunta": "O aquecedor do M4 foi regulado para 23 graus. Marque as células que precisam mudar.",
+          "explicacao": "A temperatura do M4 se repete para cada morador. Esquecer uma célula cria duas temperaturas para o mesmo módulo: anomalia de atualização."
+        },
+        "q3": {
+          "pergunta": "Bruno Kepler voltou para a Terra e o registro dele foi apagado. Qual linha levava junto a única informação sobre o módulo M1?",
+          "explicacao": "O anel e a temperatura do M1 só existiam no registro de Bruno. Apagou o morador, sumiu o módulo: anomalia de exclusão."
+        }
+      },
+      "dicas": [
+        "Em cada pergunta, pense em qual fato você quer guardar, alterar ou apagar: o tripulante ou o módulo?",
+        "Na primeira pergunta, imagine a linha nova: quais colunas você conseguiria preencher só com os dados do módulo?",
+        "Na segunda pergunta, conte em quantas linhas aparece o módulo M4."
+      ],
+      "conclusao": [
+        {
+          "quem": "ravi",
+          "expressao": "comemorando",
+          "texto": "Inserção, atualização e exclusão. Tripulante e módulo dividindo a mesma tabela dá nisso."
+        },
+        {"quem": "orbi", "expressao": "neutro", "texto": "Diagnóstico registrado. Sugestão: separar os assuntos?"},
+        {"quem": "ravi", "expressao": "neutro", "texto": "Isso tem nome, ORBI: normalização. E vamos fazer direito, forma normal por forma normal."}
+      ]
+    }
+  }
+}

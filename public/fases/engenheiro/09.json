@@ -1,0 +1,72 @@
+{
+  "id": "engenheiro-09",
+  "historia": "engenheiro",
+  "numero": 9,
+  "conceito": "3FN",
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "3FN",
+  "tabela": {
+    "nome": "reparo",
+    "colunas": [
+      {"id": "cod_reparo", "tipo": "texto"},
+      {"id": "data", "tipo": "data"},
+      {"id": "cod_peca", "tipo": "texto"},
+      {"id": "nome_peca", "tipo": "texto"},
+      {"id": "cod_fornecedor", "tipo": "texto"},
+      {"id": "nome_fornecedor", "tipo": "texto"}
+    ]
+  },
+  "dependencias": [
+    {"de": ["cod_reparo"], "para": ["data", "cod_peca"]},
+    {"de": ["cod_peca"], "para": ["nome_peca", "cod_fornecedor"]},
+    {"de": ["cod_fornecedor"], "para": ["nome_fornecedor"]}
+  ],
+  "linhas": [
+    {"cod_reparo": "R1", "data": "2026-03-02", "cod_peca": "P1", "nome_peca": "válvula", "cod_fornecedor": "F1", "nome_fornecedor": "Vale Cristal"},
+    {"cod_reparo": "R2", "data": "2026-03-03", "cod_peca": "P2", "nome_peca": "filtro", "cod_fornecedor": "F2", "nome_fornecedor": "AeroNova"},
+    {"cod_reparo": "R3", "data": "2026-03-05", "cod_peca": "P1", "nome_peca": "válvula", "cod_fornecedor": "F1", "nome_fornecedor": "Vale Cristal"},
+    {
+      "cod_reparo": "R4",
+      "data": "2026-03-06",
+      "cod_peca": "P4",
+      "nome_peca": "painel solar",
+      "cod_fornecedor": "F3",
+      "nome_fornecedor": "Órbita Solar"
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 9: A cadeia de reparos",
+      "resumo": "Reparo → peça → fornecedor: uma cadeia de transitivas.",
+      "missao": "Leve a tabela de reparos para a 3FN.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "O log de reparos repete o nome do fornecedor a cada conserto. A válvula P1 quebrou duas vezes, então a Vale Cristal aparece duas vezes. Ela não quebrou nada."
+        },
+        {
+          "quem": "ravi",
+          "expressao": "pensativo",
+          "texto": "O reparo aponta para a peça, que aponta para o fornecedor, que tem um nome. É uma cadeia."
+        },
+        {"quem": "ravi", "expressao": "neutro", "texto": "Vamos separar elo por elo."}
+      ],
+      "regras": [
+        "Cada reparo tem um código único, uma data e troca uma única peça.",
+        "Cada peça tem um código único, um nome e um único fornecedor.",
+        "Cada fornecedor tem um código único e um nome."
+      ],
+      "dicas": [
+        "Siga a cadeia: cod_reparo determina cod_peca. O que cod_peca determina? E cod_fornecedor?",
+        "Separar só a peça ainda deixa uma transitiva escondida. Confira tabela por tabela.",
+        "A solução em 3FN tem três tabelas, ligadas por duas chaves estrangeiras."
+      ],
+      "conclusao": [
+        {"quem": "ravi", "expressao": "comemorando", "texto": "Reparos, peças e fornecedores. Três elos, três tabelas."},
+        {"quem": "orbi", "expressao": "neutro", "texto": "Falta o banco central, engenheiro. Ele junta tudo. É... um pouco assustador."},
+        {"quem": "ravi", "expressao": "pensativo", "texto": "Então é hora de usar tudo o que aprendemos."}
+      ]
+    }
+  }
+}

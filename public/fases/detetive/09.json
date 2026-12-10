@@ -1,0 +1,93 @@
+{
+  "id": "detetive-09",
+  "historia": "detetive",
+  "numero": 9,
+  "conceito": "3FN",
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "3FN",
+  "tabela": {
+    "nome": "caso",
+    "colunas": [
+      {"id": "num_caso", "tipo": "inteiro"},
+      {"id": "titulo", "tipo": "texto"},
+      {"id": "mat_detetive", "tipo": "texto"},
+      {"id": "nome_detetive", "tipo": "texto"},
+      {"id": "cod_distrito", "tipo": "texto"},
+      {"id": "nome_distrito", "tipo": "texto"}
+    ]
+  },
+  "dependencias": [
+    {"de": ["num_caso"], "para": ["titulo", "mat_detetive"]},
+    {"de": ["mat_detetive"], "para": ["nome_detetive", "cod_distrito"]},
+    {"de": ["cod_distrito"], "para": ["nome_distrito"]}
+  ],
+  "linhas": [
+    {
+      "num_caso": 12,
+      "titulo": "O colar sumido",
+      "mat_detetive": "D01",
+      "nome_detetive": "Otávio Lupa",
+      "cod_distrito": "Z1",
+      "nome_distrito": "Zona Norte"
+    },
+    {
+      "num_caso": 15,
+      "titulo": "A bandeja fantasma",
+      "mat_detetive": "D01",
+      "nome_detetive": "Otávio Lupa",
+      "cod_distrito": "Z1",
+      "nome_distrito": "Zona Norte"
+    },
+    {
+      "num_caso": 18,
+      "titulo": "O gato do museu",
+      "mat_detetive": "D02",
+      "nome_detetive": "Íris Valente",
+      "cod_distrito": "Z2",
+      "nome_distrito": "Zona Sul"
+    },
+    {
+      "num_caso": 21,
+      "titulo": "O piano desafinado",
+      "mat_detetive": "D03",
+      "nome_detetive": "Caio Breu",
+      "cod_distrito": "Z1",
+      "nome_distrito": "Zona Norte"
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 9: A cadeia de comando",
+      "resumo": "Caso → detetive → distrito: uma cadeia de transitivas.",
+      "missao": "Leve a tabela de casos para a 3FN.",
+      "falas": [
+        {
+          "quem": "tito",
+          "expressao": "neutro",
+          "texto": "O delegado quer saber quais casos cada detetive investiga, e em que distrito cada detetive trabalha."
+        },
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Opa, meu nome está aí. Otávio Lupa, Zona Norte. Duas vezes."},
+        {
+          "quem": "lupa",
+          "expressao": "neutro",
+          "texto": "O caso aponta para o detetive, que aponta para o distrito, que tem um nome. É uma cadeia. Vamos desatar os nós."
+        }
+      ],
+      "regras": [
+        "Cada caso tem um número único, um título e um único detetive responsável.",
+        "Cada detetive tem uma matrícula única, um nome e trabalha em um único distrito.",
+        "Cada distrito tem um código único e um nome."
+      ],
+      "dicas": [
+        "Siga a cadeia: num_caso determina mat_detetive. O que mat_detetive determina? E cod_distrito?",
+        "Separar só o detetive ainda deixa uma transitiva escondida. Confira tabela por tabela.",
+        "A solução em 3FN tem três tabelas, ligadas por duas chaves estrangeiras."
+      ],
+      "conclusao": [
+        {"quem": "lupa", "expressao": "comemorando", "texto": "Casos, detetives e distritos. Uma cadeia de três elos, cada um na sua tabela."},
+        {"quem": "tito", "expressao": "neutro", "texto": "Falta o dossiê final, detetive. Tudo bagunçado numa folha só."},
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Então é hora de juntar tudo o que aprendemos. Prepare o quadro de cortiça."}
+      ]
+    }
+  }
+}

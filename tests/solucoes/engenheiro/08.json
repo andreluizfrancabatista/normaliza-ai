@@ -1,0 +1,36 @@
+{
+  "dependencias": [[{"de": ["matricula"], "para": ["nome", "cod_modulo"]}, {"de": ["cod_modulo"], "para": ["nome_modulo", "nivel_oxigenio"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "tripulante",
+          "atributos": ["matricula", "nome", "cod_modulo"],
+          "pk": ["matricula"],
+          "fks": [{"atributos": ["cod_modulo"], "referencia": "modulo"}]
+        },
+        {"nome": "modulo", "atributos": ["cod_modulo", "nome_modulo", "nivel_oxigenio"], "pk": ["cod_modulo"], "fks": []}
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "dependencias", "erro": "df_falsa", "resposta": [{"de": ["nivel_oxigenio"], "para": ["cod_modulo"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "fn3_transitiva",
+      "resposta": {
+        "tabelas": [{"nome": "tripulante", "atributos": ["matricula", "nome", "cod_modulo", "nome_modulo", "nivel_oxigenio"], "pk": ["matricula"], "fks": []}]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "juncao_com_perda",
+      "resposta": {
+        "tabelas": [
+          {"nome": "tripulante", "atributos": ["matricula", "nome", "nome_modulo"], "pk": ["matricula"], "fks": []},
+          {"nome": "modulo", "atributos": ["cod_modulo", "nome_modulo", "nivel_oxigenio"], "pk": ["cod_modulo"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

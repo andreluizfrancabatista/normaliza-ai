@@ -1,0 +1,57 @@
+{
+  "dependencias": [[{"de": ["id_suspeito"], "para": ["nome", "cod_bairro"]}, {"de": ["cod_bairro"], "para": ["nome_bairro", "delegacia"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "suspeito",
+          "atributos": ["id_suspeito", "nome", "cod_bairro"],
+          "pk": ["id_suspeito"],
+          "fks": [{"atributos": ["cod_bairro"], "referencia": "bairro"}]
+        },
+        {"nome": "bairro", "atributos": ["cod_bairro", "nome_bairro", "delegacia"], "pk": ["cod_bairro"], "fks": []}
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["delegacia"], "para": ["cod_bairro"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "fn3_transitiva",
+      "resposta": {
+        "tabelas": [{"nome": "suspeito", "atributos": ["id_suspeito", "nome", "cod_bairro", "nome_bairro", "delegacia"], "pk": ["id_suspeito"], "fks": []}]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "juncao_com_perda",
+      "resposta": {
+        "tabelas": [
+          {"nome": "suspeito", "atributos": ["id_suspeito", "nome"], "pk": ["id_suspeito"], "fks": []},
+          {"nome": "bairro", "atributos": ["cod_bairro", "nome_bairro", "delegacia"], "pk": ["cod_bairro"], "fks": []}
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "dependencia_perdida",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "suspeito",
+            "atributos": ["id_suspeito", "nome", "cod_bairro"],
+            "pk": ["id_suspeito"],
+            "fks": [{"atributos": ["cod_bairro"], "referencia": "bairro"}]
+          },
+          {"nome": "bairro", "atributos": ["cod_bairro", "nome_bairro"], "pk": ["cod_bairro"], "fks": []},
+          {
+            "nome": "suspeito_delegacia",
+            "atributos": ["id_suspeito", "delegacia"],
+            "pk": ["id_suspeito"],
+            "fks": [{"atributos": ["id_suspeito"], "referencia": "suspeito"}]
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "dependencias": [[{"de": ["matricula"], "para": ["nome_tripulante", "funcao"]}, {"de": ["matricula", "cod_turno"], "para": ["posto"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {"nome": "tripulante", "atributos": ["matricula", "nome_tripulante", "funcao"], "pk": ["matricula"], "fks": []},
+        {
+          "nome": "escala",
+          "atributos": ["matricula", "cod_turno", "posto"],
+          "pk": ["matricula", "cod_turno"],
+          "fks": [{"atributos": ["matricula"], "referencia": "tripulante"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["cod_turno"], "para": ["posto"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "fn2_parcial",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "escala",
+            "atributos": ["matricula", "cod_turno", "nome_tripulante", "funcao", "posto"],
+            "pk": ["matricula", "cod_turno"],
+            "fks": []
+          }
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "tabela_contida",
+      "resposta": {
+        "tabelas": [
+          {"nome": "tripulante", "atributos": ["matricula", "nome_tripulante", "funcao"], "pk": ["matricula"], "fks": []},
+          {
+            "nome": "escala",
+            "atributos": ["matricula", "cod_turno", "posto"],
+            "pk": ["matricula", "cod_turno"],
+            "fks": [{"atributos": ["matricula"], "referencia": "tripulante"}]
+          },
+          {"nome": "turno", "atributos": ["cod_turno"], "pk": ["cod_turno"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

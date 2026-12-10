@@ -1,0 +1,62 @@
+{
+  "id": "detetive-06",
+  "historia": "detetive",
+  "numero": 6,
+  "conceito": "2FN",
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "2FN",
+  "tabela": {
+    "nome": "interrogatorio",
+    "colunas": [
+      {"id": "id_suspeito", "tipo": "inteiro"},
+      {"id": "num_caso", "tipo": "inteiro"},
+      {"id": "nome_suspeito", "tipo": "texto"},
+      {"id": "apelido", "tipo": "texto"},
+      {"id": "duracao_min", "tipo": "inteiro"}
+    ]
+  },
+  "dependencias": [{"de": ["id_suspeito"], "para": ["nome_suspeito", "apelido"]}, {"de": ["id_suspeito", "num_caso"], "para": ["duracao_min"]}],
+  "linhas": [
+    {"id_suspeito": 1, "num_caso": 12, "nome_suspeito": "Bento Vidal", "apelido": "Bentão", "duracao_min": 40},
+    {"id_suspeito": 1, "num_caso": 15, "nome_suspeito": "Bento Vidal", "apelido": "Bentão", "duracao_min": 25},
+    {"id_suspeito": 2, "num_caso": 12, "nome_suspeito": "Clara Moura", "apelido": "Clarinha", "duracao_min": 55},
+    {"id_suspeito": 3, "num_caso": 15, "nome_suspeito": "Dario Fontes", "apelido": "Dedé", "duracao_min": 30},
+    {"id_suspeito": 3, "num_caso": 12, "nome_suspeito": "Dario Fontes", "apelido": "Dedé", "duracao_min": 20}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 6: O apelido que dependia de meia chave",
+      "resumo": "Chave composta e dependência parcial: hora da 2FN.",
+      "missao": "Leve a tabela de interrogatórios para a 2FN.",
+      "falas": [
+        {"quem": "tito", "expressao": "neutro", "texto": "A tabela de interrogatórios usa dois campos como chave: o suspeito e o caso. Chique, né?"},
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Chique. Mas o apelido do Bento depende do caso?"},
+        {"quem": "tito", "expressao": "neutro", "texto": "Não. Bentão é Bentão em qualquer caso."},
+        {
+          "quem": "lupa",
+          "expressao": "neutro",
+          "texto": "Então o apelido depende só de parte da chave. Isso tem nome: dependência parcial. E a 2FN não aceita."
+        }
+      ],
+      "regras": [
+        "Cada suspeito tem um ID único, um nome e um apelido.",
+        "Um suspeito pode ser interrogado em vários casos, mas só uma vez em cada caso.",
+        "Cada interrogatório (suspeito em um caso) tem uma duração, em minutos."
+      ],
+      "dicas": [
+        "Qual é a chave da tabela original? Pense no que identifica um interrogatório.",
+        "Algum atributo depende só do suspeito, sem precisar do caso?",
+        "Separe o que depende só de id_suspeito numa tabela própria e ligue as tabelas por uma chave estrangeira."
+      ],
+      "conclusao": [
+        {
+          "quem": "lupa",
+          "expressao": "comemorando",
+          "texto": "Agora o apelido de cada suspeito está num lugar só. Se o Bentão virar Bentinho, muda uma célula."
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "Repare: Clara foi interrogada por 55 minutos no caso 12. Mais que todo mundo."},
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Interessante... ou só falante. Anote."}
+      ]
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "id": "engenheiro-07",
+  "historia": "engenheiro",
+  "numero": 7,
+  "conceito": "2FN",
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "2FN",
+  "tabela": {
+    "nome": "consumo",
+    "colunas": [
+      {"id": "cod_modulo", "tipo": "texto"},
+      {"id": "cod_item", "tipo": "texto"},
+      {"id": "nome_modulo", "tipo": "texto"},
+      {"id": "nome_item", "tipo": "texto"},
+      {"id": "unidade", "tipo": "texto"},
+      {"id": "quantidade", "tipo": "inteiro"}
+    ]
+  },
+  "dependencias": [
+    {"de": ["cod_modulo"], "para": ["nome_modulo"]},
+    {"de": ["cod_item"], "para": ["nome_item", "unidade"]},
+    {"de": ["cod_modulo", "cod_item"], "para": ["quantidade"]}
+  ],
+  "linhas": [
+    {"cod_modulo": "M1", "cod_item": "I1", "nome_modulo": "Enfermaria", "nome_item": "água", "unidade": "litros", "quantidade": 40},
+    {"cod_modulo": "M1", "cod_item": "I2", "nome_modulo": "Enfermaria", "nome_item": "oxigênio", "unidade": "cilindros", "quantidade": 3},
+    {"cod_modulo": "M4", "cod_item": "I1", "nome_modulo": "Alojamento B", "nome_item": "água", "unidade": "litros", "quantidade": 120},
+    {"cod_modulo": "M4", "cod_item": "I3", "nome_modulo": "Alojamento B", "nome_item": "ração", "unidade": "pacotes", "quantidade": 60},
+    {"cod_modulo": "M7", "cod_item": "I2", "nome_modulo": "Estufa", "nome_item": "oxigênio", "unidade": "cilindros", "quantidade": 1}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 7: O relatório de consumo",
+      "resumo": "Duas dependências parciais escondidas numa só tabela.",
+      "missao": "Leve a tabela de consumo para a 2FN.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "O relatório de consumo diz que a água é medida em \"litros\" e, numa linha antiga, em \"baldes\". Eu não sei o que é um balde."
+        },
+        {
+          "quem": "ravi",
+          "expressao": "pensativo",
+          "texto": "A unidade é do item, não do consumo de cada módulo. E o nome do módulo também se repete."
+        },
+        {"quem": "ravi", "expressao": "neutro", "texto": "Duas dependências parciais. Atenção dobrada."}
+      ],
+      "regras": [
+        "Cada módulo tem um código único e um nome.",
+        "Cada item tem um código único, um nome e uma unidade de medida.",
+        "Cada módulo consome vários itens, e cada item é consumido por vários módulos.",
+        "Para cada módulo e item, há uma única quantidade consumida por semana."
+      ],
+      "dicas": [
+        "A chave da tabela original tem dois atributos. Quais?",
+        "Um atributo depende só do módulo, e dois dependem só do item.",
+        "A quantidade precisa das duas partes da chave. Ela fica na tabela que liga módulo e item."
+      ],
+      "conclusao": [
+        {
+          "quem": "ravi",
+          "expressao": "comemorando",
+          "texto": "Módulos, itens e consumo, cada um no seu lugar. Unidade de medida só uma vez por item."
+        },
+        {"quem": "orbi", "expressao": "neutro", "texto": "Baldes eliminados do universo conhecido. Obrigada."}
+      ]
+    }
+  }
+}

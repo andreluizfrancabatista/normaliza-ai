@@ -1,0 +1,84 @@
+{
+  "id": "detetive-01",
+  "historia": "detetive",
+  "numero": 1,
+  "conceito": "anomalias",
+  "etapas": ["anomalias"],
+  "tabela": {
+    "nome": "depoimento",
+    "colunas": [
+      {"id": "num_depoimento", "tipo": "inteiro"},
+      {"id": "data", "tipo": "data"},
+      {"id": "suspeito", "tipo": "texto"},
+      {"id": "endereco_suspeito", "tipo": "texto"},
+      {"id": "local_crime", "tipo": "texto"}
+    ]
+  },
+  "linhas": [
+    {"num_depoimento": 1, "data": "2026-03-02", "suspeito": "Bento Vidal", "endereco_suspeito": "Rua das Acácias, 10", "local_crime": "Hotel Aurora"},
+    {"num_depoimento": 2, "data": "2026-03-02", "suspeito": "Clara Moura", "endereco_suspeito": "Av. Central, 500", "local_crime": "Hotel Aurora"},
+    {"num_depoimento": 3, "data": "2026-03-03", "suspeito": "Bento Vidal", "endereco_suspeito": "Rua das Acácias, 10", "local_crime": "Hotel Aurora"},
+    {
+      "num_depoimento": 4,
+      "data": "2026-03-04",
+      "suspeito": "Bento Vidal",
+      "endereco_suspeito": "Rua das Palmeiras, 77",
+      "local_crime": "Museu da Cidade"
+    },
+    {"num_depoimento": 5, "data": "2026-03-04", "suspeito": "Dario Fontes", "endereco_suspeito": "Travessa do Sol, 3", "local_crime": "Hotel Aurora"}
+  ],
+  "anomalias": [
+    {
+      "id": "q1",
+      "tipo": "atualizacao",
+      "selecao": "celulas",
+      "esperado": [[0, "endereco_suspeito"], [2, "endereco_suspeito"], [3, "endereco_suspeito"]]
+    },
+    {"id": "q2", "tipo": "exclusao", "selecao": "linhas", "esperado": [4]}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 1: O suspeito de dois endereços",
+      "resumo": "A mesma pessoa mora em dois lugares? Só no papel.",
+      "missao": "Encontre as anomalias escondidas no livro de depoimentos.",
+      "falas": [
+        {
+          "quem": "tito",
+          "expressao": "neutro",
+          "texto": "Detetive! Roubaram o colar de pérolas do Hotel Aurora. Anotei todos os depoimentos aqui. Às vezes anoto duas vezes, por garantia."
+        },
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Duas vezes? Tito, isso não é garantia. Isso é convite para contradição."},
+        {"quem": "lupa", "expressao": "neutro", "texto": "Vamos ver o que esse livro esconde."}
+      ],
+      "regras": [
+        "Cada depoimento tem um número único.",
+        "Cada suspeito mora em um único endereço.",
+        "O endereço do suspeito é repetido em todos os depoimentos dele."
+      ],
+      "anomalias": {
+        "q1": {
+          "pergunta": "Bento Vidal parece morar em dois lugares. Marque TODAS as células que teriam de ser corrigidas juntas para o endereço dele ficar coerente.",
+          "explicacao": "O endereço de Bento está repetido em três linhas. Alguém atualizou só uma delas, e agora o banco se contradiz. Isso é uma anomalia de atualização."
+        },
+        "q2": {
+          "pergunta": "Dario pediu para retirar o depoimento dele. Que linha, se for apagada, faz a delegacia esquecer onde Dario mora?",
+          "explicacao": "O único lugar onde o endereço de Dario aparece é no depoimento dele. Apagar o depoimento apaga junto o endereço. Isso é uma anomalia de exclusão."
+        }
+      },
+      "dicas": [
+        "Procure o nome que aparece em mais de uma linha.",
+        "Uma anomalia de atualização acontece quando o mesmo fato está guardado em vários lugares e só alguns são alterados.",
+        "Na segunda pergunta, conte em quantas linhas o endereço de Dario aparece."
+      ],
+      "conclusao": [
+        {
+          "quem": "lupa",
+          "expressao": "comemorando",
+          "texto": "Pista anotada: quando um fato se repete, ele pode se contradizer. E quando ele mora de carona em outro registro, some junto com ele."
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "Então o Bento mora onde, afinal?"},
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Ainda não sei. Mas agora sei que o problema começa no jeito de guardar as fichas."}
+      ]
+    }
+  }
+}

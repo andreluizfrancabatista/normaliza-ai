@@ -1,0 +1,57 @@
+{
+  "id": "engenheiro-06",
+  "historia": "engenheiro",
+  "numero": 6,
+  "conceito": "2FN",
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "2FN",
+  "tabela": {
+    "nome": "escala",
+    "colunas": [
+      {"id": "matricula", "tipo": "texto"},
+      {"id": "cod_turno", "tipo": "texto"},
+      {"id": "nome_tripulante", "tipo": "texto"},
+      {"id": "funcao", "tipo": "texto"},
+      {"id": "posto", "tipo": "texto"}
+    ]
+  },
+  "dependencias": [{"de": ["matricula"], "para": ["nome_tripulante", "funcao"]}, {"de": ["matricula", "cod_turno"], "para": ["posto"]}],
+  "linhas": [
+    {"matricula": "T01", "cod_turno": "MANHA", "nome_tripulante": "Yara Sol", "funcao": "piloto", "posto": "ponte de comando"},
+    {"matricula": "T01", "cod_turno": "NOITE", "nome_tripulante": "Yara Sol", "funcao": "piloto", "posto": "hangar"},
+    {"matricula": "T02", "cod_turno": "MANHA", "nome_tripulante": "Bruno Kepler", "funcao": "médico", "posto": "enfermaria"},
+    {"matricula": "T03", "cod_turno": "TARDE", "nome_tripulante": "Tainá Lua", "funcao": "botânica", "posto": "estufa"},
+    {"matricula": "T03", "cod_turno": "NOITE", "nome_tripulante": "Tainá Lua", "funcao": "botânica", "posto": "enfermaria"}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 6: A escala que dependia de meia chave",
+      "resumo": "Chave composta e dependência parcial: hora da 2FN.",
+      "missao": "Leve a tabela de escala de turnos para a 2FN.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "A escala usa matrícula e turno como chave. Mesmo assim, ontem a Yara apareceu como \"pilota\" num turno e \"piloto\" no outro."
+        },
+        {"quem": "ravi", "expressao": "pensativo", "texto": "A função dela depende do turno?"},
+        {"quem": "orbi", "expressao": "neutro", "texto": "Negativo. Ela é piloto o dia inteiro. Até dormindo."},
+        {"quem": "ravi", "expressao": "neutro", "texto": "Então a função depende só de parte da chave. Dependência parcial. A 2FN resolve isso."}
+      ],
+      "regras": [
+        "Cada tripulante tem uma matrícula única, um nome e uma função.",
+        "Um tripulante pode trabalhar em vários turnos, e em cada turno fica em um único posto.",
+        "Vários tripulantes podem estar no mesmo posto e no mesmo turno."
+      ],
+      "dicas": [
+        "Qual é a chave da tabela original? Pense no que identifica uma linha da escala.",
+        "Algum atributo depende só da matrícula, sem precisar do turno?",
+        "Separe o que depende só da matrícula numa tabela própria e ligue as tabelas por uma chave estrangeira."
+      ],
+      "conclusao": [
+        {"quem": "ravi", "expressao": "comemorando", "texto": "Nome e função agora ficam num lugar só. Nada de \"pilota\" e \"piloto\" brigando."},
+        {"quem": "orbi", "expressao": "neutro", "texto": "Falhas restantes: 29. Meu humor subiu 4%."}
+      ]
+    }
+  }
+}

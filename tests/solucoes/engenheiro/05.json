@@ -1,0 +1,13 @@
+{
+  "dependencias": [
+    [
+      {"de": ["cod_peca"], "para": ["nome_peca", "sistema", "cod_fornecedor"]},
+      {"de": ["cod_fornecedor"], "para": ["nome_fornecedor", "planeta_origem"]}
+    ]
+  ],
+  "erradas": [
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["nome_fornecedor"], "para": ["planeta_origem"]}]},
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["nome_peca"], "para": ["sistema"]}]},
+    {"etapa": "dependencias", "erro": "df_faltando", "resposta": [{"de": ["cod_peca"], "para": ["nome_peca", "sistema", "cod_fornecedor"]}]}
+  ]
+}

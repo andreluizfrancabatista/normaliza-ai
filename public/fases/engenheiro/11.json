@@ -1,0 +1,60 @@
+{
+  "id": "engenheiro-11",
+  "historia": "engenheiro",
+  "numero": 11,
+  "conceito": "FNBC",
+  "bonus": true,
+  "etapas": ["dependencias", "decomposicao"],
+  "formaAlvo": "FNBC",
+  "exigirPreservacao": false,
+  "tabela": {"nome": "suporte", "colunas": [{"id": "cod_modulo", "tipo": "texto"}, {"id": "sistema", "tipo": "texto"}, {"id": "tecnico", "tipo": "texto"}]},
+  "dependencias": [{"de": ["cod_modulo", "sistema"], "para": ["tecnico"]}, {"de": ["tecnico"], "para": ["sistema"]}],
+  "linhas": [
+    {"cod_modulo": "M1", "sistema": "oxigênio", "tecnico": "Zuri Nakamura"},
+    {"cod_modulo": "M1", "sistema": "água", "tecnico": "Ian Petrov"},
+    {"cod_modulo": "M4", "sistema": "oxigênio", "tecnico": "Zuri Nakamura"},
+    {"cod_modulo": "M4", "sistema": "água", "tecnico": "Bia Okafor"},
+    {"cod_modulo": "M7", "sistema": "energia", "tecnico": "Lev Moreau"}
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Bônus: Os técnicos de plantão",
+      "resumo": "Conteúdo extra: a forma normal de Boyce-Codd (FNBC).",
+      "missao": "Leve a tabela de suporte técnico para a FNBC.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Engenheiro, tenho uma tabela extra. Ela está na 3FN. Mesmo assim, algo me incomoda. É como um parafuso que gira um pouquinho."
+        },
+        {"quem": "ravi", "expressao": "pensativo", "texto": "O técnico determina o sistema, e o técnico não é chave sozinho."},
+        {
+          "quem": "ravi",
+          "expressao": "neutro",
+          "texto": "A FNBC é mais exigente: todo determinante precisa ser chave. Conteúdo extra, ORBI. Vamos lá."
+        }
+      ],
+      "regras": [
+        "Cada técnico cuida de um único sistema (oxigênio, água, energia...).",
+        "Em cada módulo, cada sistema tem um único técnico responsável.",
+        "Um sistema tem vários técnicos, e um técnico pode atender vários módulos."
+      ],
+      "dicas": [
+        "Esta tabela tem duas chaves candidatas. Descubra quais são.",
+        "Na 3FN, a DF tecnico → sistema é tolerada porque sistema faz parte de uma chave. Na FNBC, não.",
+        "Separe técnico e sistema numa tabela. O preço: a regra \"um técnico por sistema em cada módulo\" não cabe mais numa única tabela."
+      ],
+      "conclusao": [
+        {"quem": "ravi", "expressao": "comemorando", "texto": "FNBC alcançada. Todo determinante agora é chave."},
+        {
+          "quem": "ravi",
+          "expressao": "pensativo",
+          "texto": "Mas houve um preço: a regra \"um técnico por sistema em cada módulo\" não pode mais ser garantida por uma tabela só. A FNBC às vezes perde uma dependência."
+        },
+        {"quem": "orbi", "expressao": "neutro", "texto": "Então a forma mais alta nem sempre é a melhor?"},
+        {"quem": "ravi", "expressao": "neutro", "texto": "Exato. Por isso a 3FN é o alvo mais comum. O parafuso parou de girar?"},
+        {"quem": "orbi", "expressao": "neutro", "texto": "Parou. Obrigada, engenheiro."}
+      ]
+    }
+  }
+}

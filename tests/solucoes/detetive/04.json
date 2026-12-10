@@ -1,0 +1,49 @@
+{
+  "atomizacao": {"testemunha1": "grupo", "relato1": "grupo", "testemunha2": "grupo", "relato2": "grupo", "testemunha3": "grupo", "relato3": "grupo"},
+  "dependencias": [[{"de": ["num_ocorrencia"], "para": ["data", "local"]}, {"de": ["num_ocorrencia", "testemunha"], "para": ["relato", "data"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "ocorrencia",
+          "atributos": ["num_ocorrencia", "data", "local", "testemunha", "relato"],
+          "pk": ["num_ocorrencia", "testemunha"],
+          "fks": []
+        }
+      ]
+    },
+    {
+      "tabelas": [
+        {"nome": "ocorrencia", "atributos": ["num_ocorrencia", "data", "local"], "pk": ["num_ocorrencia"], "fks": []},
+        {
+          "nome": "relato",
+          "atributos": ["num_ocorrencia", "testemunha", "relato"],
+          "pk": ["num_ocorrencia", "testemunha"],
+          "fks": [{"atributos": ["num_ocorrencia"], "referencia": "ocorrencia"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "atomizacao", "erro": "fn1_grupo_faltando", "resposta": {"testemunha1": "grupo", "testemunha2": "grupo", "testemunha3": "grupo"}},
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["num_ocorrencia"], "para": ["relato"]}]},
+    {"etapa": "dependencias", "erro": "df_faltando", "resposta": [{"de": ["num_ocorrencia"], "para": ["data", "local"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "pk_nao_identifica",
+      "resposta": {
+        "tabelas": [{"nome": "ocorrencia", "atributos": ["num_ocorrencia", "data", "local", "testemunha", "relato"], "pk": ["num_ocorrencia"], "fks": []}]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fk_ausente",
+      "resposta": {
+        "tabelas": [
+          {"nome": "ocorrencia", "atributos": ["num_ocorrencia", "data", "local"], "pk": ["num_ocorrencia"], "fks": []},
+          {"nome": "relato", "atributos": ["num_ocorrencia", "testemunha", "relato"], "pk": ["num_ocorrencia", "testemunha"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

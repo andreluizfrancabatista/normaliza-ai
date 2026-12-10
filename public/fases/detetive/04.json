@@ -1,0 +1,98 @@
+{
+  "id": "detetive-04",
+  "historia": "detetive",
+  "numero": 4,
+  "conceito": "1FN",
+  "etapas": ["atomizacao", "dependencias", "decomposicao"],
+  "formaAlvo": "1FN",
+  "tabela": {
+    "nome": "ocorrencia",
+    "colunas": [
+      {"id": "num_ocorrencia", "tipo": "inteiro"},
+      {"id": "data", "tipo": "data"},
+      {"id": "local", "tipo": "texto"},
+      {"id": "testemunha1", "tipo": "texto"},
+      {"id": "relato1", "tipo": "texto"},
+      {"id": "testemunha2", "tipo": "texto"},
+      {"id": "relato2", "tipo": "texto"},
+      {"id": "testemunha3", "tipo": "texto"},
+      {"id": "relato3", "tipo": "texto"}
+    ]
+  },
+  "atomizacao": {
+    "gruposRepetidos": [
+      {
+        "colunas": [["testemunha1", "relato1"], ["testemunha2", "relato2"], ["testemunha3", "relato3"]],
+        "viram": [{"id": "testemunha", "tipo": "texto"}, {"id": "relato", "tipo": "texto"}]
+      }
+    ]
+  },
+  "dependencias": [{"de": ["num_ocorrencia"], "para": ["data", "local"]}, {"de": ["num_ocorrencia", "testemunha"], "para": ["relato"]}],
+  "linhas": [
+    {
+      "num_ocorrencia": 101,
+      "data": "2026-03-02",
+      "local": "Hotel Aurora, saguão",
+      "testemunha1": "Gerente Lia",
+      "relato1": "Vi um vulto de chapéu",
+      "testemunha2": "Camareira Rosa",
+      "relato2": "Ouvi um barulho no 204",
+      "testemunha3": null,
+      "relato3": null
+    },
+    {
+      "num_ocorrencia": 102,
+      "data": "2026-03-03",
+      "local": "Hotel Aurora, cozinha",
+      "testemunha1": "Camareira Rosa",
+      "relato1": "Sumiu uma bandeja de prata",
+      "testemunha2": "Mensageiro Teo",
+      "relato2": "Levei chá ao 204 às oito",
+      "testemunha3": "Gerente Lia",
+      "relato3": "Tudo normal na recepção"
+    },
+    {
+      "num_ocorrencia": 103,
+      "data": "2026-03-04",
+      "local": "Museu da Cidade, sala 2",
+      "testemunha1": "Guarda Noel",
+      "relato1": "O alarme tocou às três",
+      "testemunha2": null,
+      "relato2": null,
+      "testemunha3": null,
+      "relato3": null
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 4: A quarta testemunha",
+      "resumo": "Três colunas para testemunhas. E se aparecer a quarta?",
+      "missao": "Elimine o grupo repetido do caderno de ocorrências.",
+      "falas": [
+        {"quem": "tito", "expressao": "neutro", "texto": "O caderno de ocorrências tem espaço para três testemunhas. Sempre achei suficiente."},
+        {"quem": "lupa", "expressao": "pensativo", "texto": "E se aparecer a quarta?"},
+        {"quem": "tito", "expressao": "neutro", "texto": "Eu... escrevo na margem?"},
+        {
+          "quem": "lupa",
+          "expressao": "neutro",
+          "texto": "Colunas numeradas que repetem a mesma informação são um grupo repetido. A 1FN não gosta delas."
+        }
+      ],
+      "regras": [
+        "Cada ocorrência tem um número único, uma data e um local.",
+        "Uma ocorrência pode ter qualquer quantidade de testemunhas.",
+        "Cada testemunha dá um único relato por ocorrência, e a mesma pessoa pode testemunhar em várias ocorrências."
+      ],
+      "dicas": [
+        "Procure colunas com números no nome que guardam o mesmo tipo de informação.",
+        "Depois de juntar o grupo, cada testemunha vira uma linha. O número da ocorrência sozinho ainda identifica a linha?",
+        "O relato depende da ocorrência e da testemunha, juntas."
+      ],
+      "conclusao": [
+        {"quem": "lupa", "expressao": "comemorando", "texto": "Pronto: agora cabem quantas testemunhas aparecerem, sem colunas vazias."},
+        {"quem": "lupa", "expressao": "pensativo", "texto": "E olha só: o Mensageiro Teo levou chá ao quarto 204 às oito. O quarto de Clara."},
+        {"quem": "tito", "expressao": "neutro", "texto": "O caso esquenta. Igual ao chá."}
+      ]
+    }
+  }
+}

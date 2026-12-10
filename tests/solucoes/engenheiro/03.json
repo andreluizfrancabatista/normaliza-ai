@@ -1,0 +1,55 @@
+{
+  "atomizacao": {"alojamento": "composto", "especialidades": "multivalorado"},
+  "dependencias": [[{"de": ["matricula"], "para": ["nome", "funcao", "modulo", "setor", "beliche"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "tripulante",
+          "atributos": ["matricula", "nome", "funcao", "modulo", "setor", "beliche", "especialidade"],
+          "pk": ["matricula", "especialidade"],
+          "fks": []
+        }
+      ]
+    },
+    {
+      "tabelas": [
+        {"nome": "tripulante", "atributos": ["matricula", "nome", "funcao", "modulo", "setor", "beliche"], "pk": ["matricula"], "fks": []},
+        {
+          "nome": "especialidade_tripulante",
+          "atributos": ["matricula", "especialidade"],
+          "pk": ["matricula", "especialidade"],
+          "fks": [{"atributos": ["matricula"], "referencia": "tripulante"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {"etapa": "atomizacao", "erro": "fn1_composto_faltando", "resposta": {"especialidades": "multivalorado"}},
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["matricula"], "para": ["especialidade"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "pk_nao_identifica",
+      "resposta": {
+        "tabelas": [
+          {
+            "nome": "tripulante",
+            "atributos": ["matricula", "nome", "funcao", "modulo", "setor", "beliche", "especialidade"],
+            "pk": ["matricula"],
+            "fks": []
+          }
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fk_ausente",
+      "resposta": {
+        "tabelas": [
+          {"nome": "tripulante", "atributos": ["matricula", "nome", "funcao", "modulo", "setor", "beliche"], "pk": ["matricula"], "fks": []},
+          {"nome": "especialidade_tripulante", "atributos": ["matricula", "especialidade"], "pk": ["matricula", "especialidade"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

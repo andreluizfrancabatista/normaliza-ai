@@ -1,0 +1,122 @@
+{
+  "id": "engenheiro-10",
+  "historia": "engenheiro",
+  "numero": 10,
+  "conceito": "integrado",
+  "etapas": ["atomizacao", "dependencias", "decomposicao"],
+  "formaAlvo": "3FN",
+  "tabela": {
+    "nome": "banco_central",
+    "colunas": [
+      {"id": "cod_modulo", "tipo": "texto"},
+      {"id": "nome_modulo", "tipo": "texto"},
+      {"id": "ativacao", "tipo": "texto"},
+      {"id": "cod_anel", "tipo": "texto"},
+      {"id": "nome_anel", "tipo": "texto"},
+      {"id": "matricula1", "tipo": "texto"},
+      {"id": "nome_tripulante1", "tipo": "texto"},
+      {"id": "tarefa1", "tipo": "texto"},
+      {"id": "matricula2", "tipo": "texto"},
+      {"id": "nome_tripulante2", "tipo": "texto"},
+      {"id": "tarefa2", "tipo": "texto"}
+    ]
+  },
+  "atomizacao": {
+    "compostos": [{"coluna": "ativacao", "partes": [{"id": "data_ativacao", "tipo": "data"}, {"id": "hora_ativacao", "tipo": "hora"}]}],
+    "gruposRepetidos": [
+      {
+        "colunas": [["matricula1", "nome_tripulante1", "tarefa1"], ["matricula2", "nome_tripulante2", "tarefa2"]],
+        "viram": [{"id": "matricula", "tipo": "texto"}, {"id": "nome_tripulante", "tipo": "texto"}, {"id": "tarefa", "tipo": "texto"}]
+      }
+    ]
+  },
+  "dependencias": [
+    {"de": ["cod_modulo"], "para": ["nome_modulo", "data_ativacao", "hora_ativacao", "cod_anel"]},
+    {"de": ["cod_anel"], "para": ["nome_anel"]},
+    {"de": ["matricula"], "para": ["nome_tripulante"]},
+    {"de": ["cod_modulo", "matricula"], "para": ["tarefa"]}
+  ],
+  "linhas": [
+    {
+      "cod_modulo": "M1",
+      "nome_modulo": "Enfermaria",
+      "ativacao": {"data_ativacao": "2026-01-10", "hora_ativacao": "06:00"},
+      "cod_anel": "A1",
+      "nome_anel": "Anel Interno",
+      "matricula1": "T02",
+      "nome_tripulante1": "Bruno Kepler",
+      "tarefa1": "plantão médico",
+      "matricula2": "T03",
+      "nome_tripulante2": "Tainá Lua",
+      "tarefa2": "estoque de remédios"
+    },
+    {
+      "cod_modulo": "M4",
+      "nome_modulo": "Alojamento B",
+      "ativacao": {"data_ativacao": "2026-01-12", "hora_ativacao": "14:30"},
+      "cod_anel": "A2",
+      "nome_anel": "Anel do Meio",
+      "matricula1": "T01",
+      "nome_tripulante1": "Yara Sol",
+      "tarefa1": "manutenção do ar",
+      "matricula2": null,
+      "nome_tripulante2": null,
+      "tarefa2": null
+    },
+    {
+      "cod_modulo": "M7",
+      "nome_modulo": "Estufa",
+      "ativacao": {"data_ativacao": "2026-02-01", "hora_ativacao": "09:45"},
+      "cod_anel": "A2",
+      "nome_anel": "Anel do Meio",
+      "matricula1": "T03",
+      "nome_tripulante1": "Tainá Lua",
+      "tarefa1": "hidroponia",
+      "matricula2": "T04",
+      "nome_tripulante2": "Omar Vega",
+      "tarefa2": "irrigação"
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Subsistema 10: O banco central",
+      "resumo": "Tudo numa tabela só. Da bagunça até a 3FN, e a colônia volta a funcionar.",
+      "missao": "Leve o banco central do zero até a 3FN e religue a colônia.",
+      "falas": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Este é o banco central. Módulos, anéis, tripulantes e tarefas, tudo junto. Foi projetado numa sexta-feira à noite."
+        },
+        {"quem": "ravi", "expressao": "frustrado", "texto": "Atributo composto, grupo repetido, dependência parcial e transitiva. Tem de tudo aqui."},
+        {"quem": "ravi", "expressao": "pensativo", "texto": "Ótimo. Tudo o que aprendemos, numa tabela só. Vamos por partes."}
+      ],
+      "regras": [
+        "Cada módulo tem um código único, um nome, uma data e hora de ativação e fica em um único anel.",
+        "Cada anel tem um código único e um nome.",
+        "Cada tripulante tem uma matrícula única e um nome.",
+        "Um módulo pode ter vários tripulantes trabalhando nele, e um tripulante pode trabalhar em vários módulos.",
+        "Em cada módulo, cada tripulante tem uma única tarefa."
+      ],
+      "dicas": [
+        "Comece pela 1FN: há um atributo composto e um grupo repetido.",
+        "Depois de atomizar, a chave tem dois atributos. Procure as dependências parciais e, em seguida, a transitiva.",
+        "A solução em 3FN tem quatro tabelas: módulo, anel, tripulante e uma tabela que liga tripulante e módulo com a tarefa."
+      ],
+      "conclusao": [
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Banco central reorganizado. Falhas abertas: zero. Repito: ZERO. Vou acender todas as luzes da colônia."
+        },
+        {"quem": "ravi", "expressao": "comemorando", "texto": "Sem dados duplicados, sem contradições, sem informações sumindo ao apagar uma linha."},
+        {
+          "quem": "orbi",
+          "expressao": "neutro",
+          "texto": "Engenheiro, posso dizer uma coisa? Você é a melhor coisa que aconteceu com este banco desde o backup de 2025."
+        },
+        {"quem": "ravi", "expressao": "comemorando", "texto": "Vou aceitar isso como um elogio. Missão cumprida."}
+      ]
+    }
+  }
+}

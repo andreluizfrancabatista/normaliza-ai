@@ -1,0 +1,56 @@
+{
+  "dependencias": [
+    [
+      {"de": ["cod_modulo"], "para": ["nome_modulo"]},
+      {"de": ["cod_item"], "para": ["nome_item", "unidade"]},
+      {"de": ["cod_modulo", "cod_item"], "para": ["quantidade"]}
+    ]
+  ],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {"nome": "modulo", "atributos": ["cod_modulo", "nome_modulo"], "pk": ["cod_modulo"], "fks": []},
+        {"nome": "item", "atributos": ["cod_item", "nome_item", "unidade"], "pk": ["cod_item"], "fks": []},
+        {
+          "nome": "consumo",
+          "atributos": ["cod_modulo", "cod_item", "quantidade"],
+          "pk": ["cod_modulo", "cod_item"],
+          "fks": [{"atributos": ["cod_modulo"], "referencia": "modulo"}, {"atributos": ["cod_item"], "referencia": "item"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {
+      "etapa": "dependencias",
+      "erro": "df_faltando",
+      "resposta": [{"de": ["cod_modulo"], "para": ["nome_modulo"]}, {"de": ["cod_modulo", "cod_item"], "para": ["quantidade"]}]
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "fn2_parcial",
+      "resposta": {
+        "tabelas": [
+          {"nome": "modulo", "atributos": ["cod_modulo", "nome_modulo"], "pk": ["cod_modulo"], "fks": []},
+          {
+            "nome": "consumo",
+            "atributos": ["cod_modulo", "cod_item", "nome_item", "unidade", "quantidade"],
+            "pk": ["cod_modulo", "cod_item"],
+            "fks": [{"atributos": ["cod_modulo"], "referencia": "modulo"}]
+          }
+        ]
+      }
+    },
+    {
+      "etapa": "decomposicao",
+      "erro": "nome_repetido",
+      "resposta": {
+        "tabelas": [
+          {"nome": "modulo", "atributos": ["cod_modulo", "nome_modulo"], "pk": ["cod_modulo"], "fks": []},
+          {"nome": "modulo", "atributos": ["cod_item", "nome_item", "unidade"], "pk": ["cod_item"], "fks": []},
+          {"nome": "consumo", "atributos": ["cod_modulo", "cod_item", "quantidade"], "pk": ["cod_modulo", "cod_item"], "fks": []}
+        ]
+      }
+    }
+  ]
+}

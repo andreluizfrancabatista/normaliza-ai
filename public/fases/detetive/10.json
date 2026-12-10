@@ -1,0 +1,132 @@
+{
+  "id": "detetive-10",
+  "historia": "detetive",
+  "numero": 10,
+  "conceito": "integrado",
+  "etapas": ["atomizacao", "dependencias", "decomposicao"],
+  "formaAlvo": "3FN",
+  "tabela": {
+    "nome": "dossie",
+    "colunas": [
+      {"id": "num_caso", "tipo": "inteiro"},
+      {"id": "titulo", "tipo": "texto"},
+      {"id": "abertura", "tipo": "texto"},
+      {"id": "cod_distrito", "tipo": "texto"},
+      {"id": "nome_distrito", "tipo": "texto"},
+      {"id": "id_suspeito1", "tipo": "inteiro"},
+      {"id": "nome_suspeito1", "tipo": "texto"},
+      {"id": "alibi1", "tipo": "texto"},
+      {"id": "id_suspeito2", "tipo": "inteiro"},
+      {"id": "nome_suspeito2", "tipo": "texto"},
+      {"id": "alibi2", "tipo": "texto"}
+    ]
+  },
+  "atomizacao": {
+    "compostos": [{"coluna": "abertura", "partes": [{"id": "data_abertura", "tipo": "data"}, {"id": "hora_abertura", "tipo": "hora"}]}],
+    "gruposRepetidos": [
+      {
+        "colunas": [["id_suspeito1", "nome_suspeito1", "alibi1"], ["id_suspeito2", "nome_suspeito2", "alibi2"]],
+        "viram": [{"id": "id_suspeito", "tipo": "inteiro"}, {"id": "nome_suspeito", "tipo": "texto"}, {"id": "alibi", "tipo": "texto"}]
+      }
+    ]
+  },
+  "dependencias": [
+    {"de": ["num_caso"], "para": ["titulo", "data_abertura", "hora_abertura", "cod_distrito"]},
+    {"de": ["cod_distrito"], "para": ["nome_distrito"]},
+    {"de": ["id_suspeito"], "para": ["nome_suspeito"]},
+    {"de": ["num_caso", "id_suspeito"], "para": ["alibi"]}
+  ],
+  "linhas": [
+    {
+      "num_caso": 12,
+      "titulo": "O colar sumido",
+      "abertura": {"data_abertura": "2026-03-02", "hora_abertura": "08:15"},
+      "cod_distrito": "Z1",
+      "nome_distrito": "Zona Norte",
+      "id_suspeito1": 1,
+      "nome_suspeito1": "Bento Vidal",
+      "alibi1": "jantava no restaurante do hotel",
+      "id_suspeito2": 4,
+      "nome_suspeito2": "Elisa Prado",
+      "alibi2": "dormia no quarto 310"
+    },
+    {
+      "num_caso": 15,
+      "titulo": "A bandeja fantasma",
+      "abertura": {"data_abertura": "2026-03-03", "hora_abertura": "22:40"},
+      "cod_distrito": "Z1",
+      "nome_distrito": "Zona Norte",
+      "id_suspeito1": 3,
+      "nome_suspeito1": "Dario Fontes",
+      "alibi1": "lavava louça na cozinha",
+      "id_suspeito2": 1,
+      "nome_suspeito2": "Bento Vidal",
+      "alibi2": "jogava xadrez com o gerente"
+    },
+    {
+      "num_caso": 18,
+      "titulo": "O gato do museu",
+      "abertura": {"data_abertura": "2026-03-05", "hora_abertura": "03:05"},
+      "cod_distrito": "Z2",
+      "nome_distrito": "Zona Sul",
+      "id_suspeito1": 4,
+      "nome_suspeito1": "Elisa Prado",
+      "alibi1": "visitava a tia",
+      "id_suspeito2": null,
+      "nome_suspeito2": null,
+      "alibi2": null
+    }
+  ],
+  "textos": {
+    "pt-BR": {
+      "titulo": "Pista 10: O dossiê final",
+      "resumo": "Tudo numa folha só. Da bagunça até a 3FN, e o culpado aparece.",
+      "missao": "Leve o dossiê do zero até a 3FN e revele o culpado.",
+      "falas": [
+        {
+          "quem": "tito",
+          "expressao": "neutro",
+          "texto": "Aqui está o dossiê final. Casos, distritos, suspeitos e álibis, tudo numa folha. Usei letra pequena."
+        },
+        {
+          "quem": "lupa",
+          "expressao": "frustrado",
+          "texto": "Atributo composto, grupo repetido, dependência parcial e transitiva. Tito, você colecionou todos os problemas."
+        },
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Ótimo. É aqui que o culpado se esconde. Vamos limpar tudo, passo a passo."}
+      ],
+      "regras": [
+        "Cada caso tem um número único, um título, uma data e hora de abertura e pertence a um único distrito.",
+        "Cada distrito tem um código único e um nome.",
+        "Cada suspeito tem um ID único e um nome.",
+        "Um caso pode ter vários suspeitos, e um suspeito pode aparecer em vários casos.",
+        "Em cada caso, cada suspeito apresenta um único álibi."
+      ],
+      "dicas": [
+        "Comece pela 1FN: há um atributo composto e um grupo repetido.",
+        "Depois de atomizar, a chave tem dois atributos. Procure as dependências parciais e, em seguida, a transitiva.",
+        "A solução em 3FN tem quatro tabelas: caso, distrito, suspeito e uma tabela que liga suspeito e caso com o álibi."
+      ],
+      "conclusao": [
+        {
+          "quem": "lupa",
+          "expressao": "pensativo",
+          "texto": "Agora sim. A hora de abertura do caso 12 está ao lado do álibi de cada suspeito, sem ruído."
+        },
+        {"quem": "lupa", "expressao": "pensativo", "texto": "Caso 12, aberto às 08:15 da manhã. Álibi de Bento: \"jantava no restaurante do hotel\"."},
+        {"quem": "tito", "expressao": "neutro", "texto": "Quem janta às oito da manhã?"},
+        {
+          "quem": "lupa",
+          "expressao": "comemorando",
+          "texto": "Ninguém. Dois endereços, digitais na luva, telefone dividido e um jantar no café da manhã. Bento Vidal, você está preso!"
+        },
+        {"quem": "tito", "expressao": "neutro", "texto": "E as pérolas falsas?"},
+        {
+          "quem": "lupa",
+          "expressao": "comemorando",
+          "texto": "Ele trocou as verdadeiras pelas falsas. O resto da confissão eu deixo para o delegado. Caso encerrado."
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "versao": 1,
+  "historias": [
+    {
+      "id": "detetive",
+      "protagonista": "lupa",
+      "personagens": {
+        "lupa": { "expressoes": ["neutro", "pensativo", "comemorando", "frustrado"] },
+        "tito": { "expressoes": ["neutro"] }
+      },
+      "fundos": {
+        "mapa": "assets/fundos/detetive-mapa.png",
+        "fase": "assets/fundos/detetive-fase.png",
+        "final": "assets/fundos/detetive-final.png"
+      },
+      "fases": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]
+    },
+    {
+      "id": "engenheiro",
+      "protagonista": "ravi",
+      "personagens": {
+        "ravi": { "expressoes": ["neutro", "pensativo", "comemorando", "frustrado"] },
+        "orbi": { "expressoes": ["neutro"] }
+      },
+      "fundos": {
+        "mapa": "assets/fundos/engenheiro-mapa.png",
+        "fase": "assets/fundos/engenheiro-fase.png",
+        "final": "assets/fundos/engenheiro-final.png"
+      },
+      "fases": ["01", "02", "03", "04", "05", "06", "07", "08", "09", "10", "11"]
+    }
+  ]
+}

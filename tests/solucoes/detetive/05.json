@@ -1,0 +1,18 @@
+{
+  "dependencias": [
+    [
+      {"de": ["cod_evidencia"], "para": ["descricao", "local_encontrado", "cod_perito"]},
+      {"de": ["cod_perito"], "para": ["nome_perito", "laboratorio"]}
+    ],
+    [
+      {"de": ["cod_evidencia"], "para": ["descricao", "local_encontrado", "cod_perito", "nome_perito", "laboratorio"]},
+      {"de": ["cod_perito"], "para": ["nome_perito", "laboratorio"]}
+    ]
+  ],
+  "erradas": [
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["nome_perito"], "para": ["laboratorio"]}]},
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["descricao"], "para": ["local_encontrado"]}]},
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["nome_perito"], "para": ["cod_perito"]}]},
+    {"etapa": "dependencias", "erro": "df_faltando", "resposta": [{"de": ["cod_evidencia"], "para": ["descricao", "local_encontrado", "cod_perito"]}]}
+  ]
+}

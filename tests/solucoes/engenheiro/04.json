@@ -1,0 +1,40 @@
+{
+  "atomizacao": {"tripulante1": "grupo", "tarefa1": "grupo", "tripulante2": "grupo", "tarefa2": "grupo", "tripulante3": "grupo", "tarefa3": "grupo"},
+  "dependencias": [[{"de": ["cod_missao"], "para": ["destino", "data_saida"]}, {"de": ["cod_missao", "tripulante"], "para": ["tarefa"]}]],
+  "decomposicoes": [
+    {
+      "tabelas": [
+        {
+          "nome": "missao",
+          "atributos": ["cod_missao", "destino", "data_saida", "tripulante", "tarefa"],
+          "pk": ["cod_missao", "tripulante"],
+          "fks": []
+        }
+      ]
+    },
+    {
+      "tabelas": [
+        {"nome": "missao", "atributos": ["cod_missao", "destino", "data_saida"], "pk": ["cod_missao"], "fks": []},
+        {
+          "nome": "participacao",
+          "atributos": ["cod_missao", "tripulante", "tarefa"],
+          "pk": ["cod_missao", "tripulante"],
+          "fks": [{"atributos": ["cod_missao"], "referencia": "missao"}]
+        }
+      ]
+    }
+  ],
+  "erradas": [
+    {
+      "etapa": "atomizacao",
+      "erro": "fn1_marcacao_errada",
+      "resposta": {"tripulante1": "multivalorado", "tarefa1": "grupo", "tripulante2": "grupo", "tarefa2": "grupo", "tripulante3": "grupo", "tarefa3": "grupo"}
+    },
+    {"etapa": "dependencias", "erro": "df_falsa_dados", "resposta": [{"de": ["tripulante"], "para": ["tarefa"]}]},
+    {
+      "etapa": "decomposicao",
+      "erro": "pk_nao_identifica",
+      "resposta": {"tabelas": [{"nome": "missao", "atributos": ["cod_missao", "destino", "data_saida", "tripulante", "tarefa"], "pk": ["cod_missao"], "fks": []}]}
+    }
+  ]
+}

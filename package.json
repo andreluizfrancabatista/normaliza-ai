@@ -1,0 +1,12 @@
+{
+  "name": "normaliza-ai",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Normaliza Aí - jogo educacional para aprender normalização de bancos de dados relacionais (anomalias, dependências funcionais, 1FN, 2FN, 3FN e FNBC)",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "dev": "npx --yes http-server public -p 8080 -c-1"
+  },
+  "license": "MIT"
+}
