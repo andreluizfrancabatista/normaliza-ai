@@ -25,6 +25,10 @@ const raiz = new URL('../public/fases/', import.meta.url);
 const indice = JSON.parse(readFileSync(new URL('indice.json', raiz), 'utf8'));
 const pt = JSON.parse(readFileSync(new URL('../public/i18n/pt-BR.json', import.meta.url), 'utf8'));
 
+test('textos da interface: sem travessão', () => {
+  assert.ok(!/\u2014/.test(JSON.stringify(pt)), 'use hífen no lugar de travessão');
+});
+
 /** Síntese clássica da 3FN (Bernstein) com PK e FKs, para provar que a fase tem solução. */
 function sintese3FN(fase) {
   const F = coberturaMinima(fase.dfs);
@@ -66,9 +70,9 @@ for (const historia of indice.historias) {
       for (const f of [...tx.falas, ...tx.conclusao]) {
         assert.ok(quem.includes(f.quem), `personagem desconhecido: ${f.quem}`);
         assert.ok(historia.personagens[f.quem].expressoes.includes(f.expressao || 'neutro'), `expressão sem sprite: ${f.quem}-${f.expressao}`);
-        assert.ok(!/—/.test(f.texto), 'sem travessão');
+        assert.ok(!/\u2014/.test(f.texto), 'sem travessão');
       }
-      assert.ok(!/—/.test(JSON.stringify(json)), 'sem travessão no arquivo');
+      assert.ok(!/\u2014/.test(JSON.stringify(json)), 'sem travessão no arquivo');
       for (const e of json.etapas) assert.ok(pt.etapas[e], `etapa sem texto na interface: ${e}`);
     });
 

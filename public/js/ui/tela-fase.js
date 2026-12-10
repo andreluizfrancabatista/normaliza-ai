@@ -1,7 +1,7 @@
 /*
  * Normaliza Aí - tela de uma fase: cena, caso (regras e dados) e etapas.
  */
-import { h, renderizar, anunciar } from './dom.js';
+import { h, renderizar, anunciar, icone } from './dom.js';
 import { t, textosFase } from '../i18n.js';
 import { prepararFase } from '../motor/fase.js';
 import { gerarSQL } from '../motor/sql.js';
@@ -52,7 +52,7 @@ export async function telaFase(app, historia, n) {
 
   const btnDicas = h('button', { type: 'button', class: 'btn btn-dica', onClick: () => mostrarDicas() });
   const atualizarBtnDicas = () => {
-    btnDicas.replaceChildren(t('fase.dicas', { usadas: r.dicas, total: tx.dicas.length }));
+    btnDicas.replaceChildren(icone('dica'), t('fase.dicas', { usadas: r.dicas, total: tx.dicas.length }));
   };
   atualizarBtnDicas();
 
@@ -136,7 +136,7 @@ export async function telaFase(app, historia, n) {
         json.etapas.includes('dependencias') ? h('p', { class: 'dim pequeno' }, t('fase.regrasAjuda')) : null) : null,
       tabela,
       r.dicas ? h('section', { class: 'bloco-dicas' },
-        h('h2', {}, t('fase.dica')),
+        h('h2', {}, icone('dica'), ' ', t('fase.dica')),
         h('ol', {}, tx.dicas.slice(0, r.dicas).map((d) => h('li', {}, d)))) : null);
   }
 

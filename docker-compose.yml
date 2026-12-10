@@ -1,0 +1,9 @@
+services:
+  normaliza-ai:
+    build: .
+    image: normaliza-ai:latest
+    container_name: normaliza-ai
+    restart: unless-stopped
+    # Só escuta localmente; o Nginx do host publica em https://andrebatista.dev.br/normaliza-ai/
+    ports:
+      - "127.0.0.1:8092:80"
