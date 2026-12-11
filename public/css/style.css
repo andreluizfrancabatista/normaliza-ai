@@ -1,6 +1,6 @@
 /* Normaliza Aí - estilos
- * Arte em pixel art: as imagens usam image-rendering: pixelated e são exibidas
- * em múltiplos inteiros do tamanho original (veja SPRITES.md).
+ * A arte é ilustração em estilo pixel art, em alta resolução (2x o tamanho de
+ * exibição, para telas de alta densidade). Veja SPRITES.md.
  */
 
 @font-face { font-family: 'Chakra Petch'; src: url('../fonts/chakra-petch-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
@@ -86,7 +86,7 @@ p { margin: 0 0 .7em; }
 a { color: var(--destaque); }
 code, pre, .chip, select, .nome-tabela { font-family: var(--f-codigo); }
 
-.pixel { image-rendering: pixelated; image-rendering: crisp-edges; }
+.pixel { image-rendering: auto; }
 .icone { width: 16px; height: 16px; flex: none; vertical-align: -3px; }
 .dim { color: var(--dim); }
 .pequeno { font-size: .88rem; }
@@ -273,6 +273,7 @@ body.arrastando, body.arrastando * { cursor: grabbing !important; }
 .seta { align-self: center; font-size: 2rem; color: var(--destaque); }
 .previa { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 12px 0; font-family: var(--f-codigo); }
 .previa .acoes { margin: 0; }
+.previa > .dim { font-family: var(--f-corpo); }
 .lista-dfs { list-style: none; padding: 0; margin: 0; display: grid; gap: 6px; }
 .lista-dfs li { display: flex; justify-content: space-between; align-items: center; background: var(--painel-2); border: 2px solid var(--linha); border-radius: var(--r); padding: 4px 6px 4px 12px; }
 

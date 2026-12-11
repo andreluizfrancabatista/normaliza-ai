@@ -71,6 +71,7 @@ tests/
   fases.test.js                  valida TODAS as fases do índice
   solucoes/<historia>/NN.json    respostas certas e erradas (com o erro esperado) de cada fase
 tools/
+  ajustar-arte.py                encaixa a arte nos tamanhos do jogo (tira fundo magenta, não distorce)
   gerar-placeholders.py          recria os placeholders que faltarem (não sobrescreve arte)
   formatar-json.py               formata arquivos de fase (uma linha de dados por linha)
 deploy/nginx-host-snippet.conf   blocos para o Nginx do host
@@ -336,9 +337,11 @@ O evento `erro_validacao` com o campo `tipo` mostra, no painel do Umami, quais r
 
 ## Sprites
 
-Lista completa, tamanhos e onde cada arquivo aparece: [SPRITES.md](SPRITES.md). Resumo: pixel art, PNG
-transparente, 1 quadro; personagens 64 × 96, retratos 48 × 48, fundos 320 × 180, ícones 16 × 16, logo 192 × 64.
-Basta substituir o arquivo com o mesmo nome. `python3 tools/gerar-placeholders.py` recria só os que faltarem.
+Lista completa, tamanhos e onde cada arquivo aparece: [SPRITES.md](SPRITES.md). Resumo: ilustração em estilo
+pixel art, PNG, 1 quadro, em 2x o tamanho de exibição: personagens 256 × 384, retratos 192 × 192, fundos até
+1344 de largura, ícones 64 × 64, logo 768 × 256. Para trocar uma imagem, substitua o arquivo com o mesmo nome
+(qualquer tamanho, pode ter fundo magenta) e rode `python3 tools/ajustar-arte.py`, que encaixa tudo sem
+distorcer. `python3 tools/gerar-placeholders.py` recria só os que faltarem.
 
 ## Deploy na VPS (https://andrebatista.dev.br/normaliza-ai/)
 
