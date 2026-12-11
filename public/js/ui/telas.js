@@ -57,8 +57,8 @@ export function telaInicio(app) {
         botao(t('inicio.sobre'), () => modalSobre(), { classe: 'btn-fantasma' })),
       h('footer', { class: 'rodape' },
         h('p', { class: 'dim pequeno' }, t('inicio.rodape'), ' ',
-          h('a', { href: URL_SQL_PLANET }, 'SQL Planet'), ' - ',
-          h('a', { href: URL_CODIGO }, 'GitHub')))));
+          h('a', { href: URL_SQL_PLANET }, t('menu.linkSqlPlanet')), ' - ',
+          h('a', { href: URL_CODIGO }, t('menu.linkCodigo'))))));
 }
 
 /* ================================================================== mapa */
