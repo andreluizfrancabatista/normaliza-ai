@@ -152,3 +152,17 @@ for (const historia of indice.historias) {
     }
   }
 }
+
+test('páginas legais existem e o jogo aponta para elas', () => {
+  for (const f of ['privacidade.pt-BR.html', 'termos.pt-BR.html']) {
+    const html = readFileSync(new URL(`../public/legal/${f}`, import.meta.url), 'utf8');
+    assert.ok(!/—/.test(html), `sem travessão em ${f}`);
+  }
+  const aviso = readFileSync(new URL('../public/js/ui/aviso-privacidade.js', import.meta.url), 'utf8');
+  assert.match(aviso, /legal\/privacidade\.pt-BR\.html/);
+  assert.match(aviso, /legal\/termos\.pt-BR\.html/);
+  const pol = readFileSync(new URL('../public/legal/privacidade.pt-BR.html', import.meta.url), 'utf8');
+  const cons = readFileSync(new URL('../public/js/consentimento.js', import.meta.url), 'utf8');
+  const versao = cons.match(/VERSAO_POLITICA = '([^']+)'/)[1];
+  assert.match(pol, new RegExp(`Versão ${versao.replace('.', '\\.')}`), 'versão da política igual à do consentimento.js');
+});
