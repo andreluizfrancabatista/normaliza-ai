@@ -19,8 +19,8 @@ Funciona no navegador, sem instalação e sem cadastro. Basta passar o link para
 - uma prática guiada de normalização: anomalias, dependências funcionais (DFs), 1FN, 2FN, 3FN e, como bônus, FNBC;
 - um jogo de **fazer**, não de responder questionário: o aluno marca dependências, cria tabelas, arrasta
   atributos e define chaves primárias e estrangeiras;
-- corrigido por algoritmos, não por gabarito: qualquer decomposição correta é aceita, e qualquer conjunto de
-  DFs equivalente ao das regras também;
+- corrigido por algoritmos, não por gabarito: decomposições corretas diferentes são aceitas, e qualquer conjunto
+  de DFs equivalente ao das regras também (algumas convenções do jogo valem para todos; veja [Limitações](#limitações));
 - um ambiente para errar com explicação: ao errar, o jogo diz **qual regra foi violada**
   ("o atributo X depende só de parte da chave") sem entregar a resposta;
 - um complemento às suas aulas, para duas ou três aulas práticas, laboratório ou atividade extraclasse.
@@ -41,8 +41,8 @@ Funciona no navegador, sem instalação e sem cadastro. Basta passar o link para
 
 - **Público:** estudantes de cursos técnicos em Informática, tecnólogos em Análise e Desenvolvimento de Sistemas
   e graduações em Ciência da Computação e áreas afins, em disciplinas de Banco de Dados.
-- **Duração:** de 1h30 a 2h30 para as 10 fases principais de uma história, dependendo da turma.
-  A fase bônus (FNBC) leva de 10 a 20 minutos.
+- **Duração (estimativa, ainda não medida com turmas):** de 1h30 a 2h30 para as 10 fases principais de uma
+  história, dependendo da turma. A fase bônus (FNBC) leva de 10 a 20 minutos.
 - **Equipamento:** computador com navegador atualizado. Funciona em tablet (arrastar com o dedo);
   no celular é possível, mas apertado.
 - **Idioma:** português.
@@ -170,6 +170,16 @@ Enquanto não há painel do professor, o acompanhamento é feito com o próprio 
 
 ---
 
+## Privacidade
+
+- O jogo não tem cadastro: não pede nome, e-mail, idade nem senha.
+- O progresso fica só no navegador de cada aluno.
+- Estatísticas de uso (quantas pessoas jogam, fases concluídas, tempo, tipos de erro) só são enviadas se a pessoa
+  aceitar no aviso que aparece na primeira visita. Elas vão para um servidor do próprio autor (Umami), sem cookies
+  e sem guardar o endereço IP.
+- No menu **Privacidade**, o aluno pode mudar essa escolha, baixar e apagar os próprios dados.
+- Detalhes na [política de privacidade](https://andrebatista.dev.br/normaliza-ai/legal/privacidade.pt-BR.html).
+
 ## Limitações
 
 - O jogo verifica a decomposição a partir das DFs declaradas em cada fase. Ele não detecta dependências
@@ -179,6 +189,8 @@ Enquanto não há painel do professor, o acompanhamento é feito com o próprio 
   pensados para leitura e não para um projeto real.
 - As chaves estrangeiras são marcadas atributo por atributo e precisam ter o mesmo nome da chave primária
   referenciada.
+- O jogo recusa uma tabela cujos atributos já estão todos em outra tabela, mesmo quando a decomposição seria
+  tecnicamente válida, por considerá-la redundante.
 - O progresso fica só no navegador usado (veja Cuidados).
 - Por enquanto, só em português.
 

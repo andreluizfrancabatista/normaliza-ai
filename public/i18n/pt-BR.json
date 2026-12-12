@@ -264,7 +264,7 @@
       "Cada fase traz uma tabela problemática, regras de negócio e dados de exemplo.",
       "Nas fases 1 e 2, encontre as anomalias de inserção, atualização e exclusão.",
       "Nas demais: atomize (1FN), marque as dependências funcionais e decomponha em novas tabelas, com chaves primárias e estrangeiras.",
-      "O jogo valida sua solução com algoritmos: aceita qualquer resposta correta, não só uma.",
+      "O jogo confere sua solução com algoritmos, e não com um gabarito fixo: soluções corretas diferentes são aceitas.",
       "Ao errar, você vê qual regra foi violada. As dicas ajudam, e ficam registradas.",
       "Tudo funciona com mouse, toque ou teclado (Tab, Enter e Esc)."
     ],
@@ -273,7 +273,7 @@
       "Normaliza Aí é um jogo educacional para aprender normalização de bancos de dados relacionais: anomalias, dependências funcionais, 1FN, 2FN, 3FN e, como bônus, FNBC.",
       "Desenvolvido por André Luiz França Batista, professor do Instituto Federal do Triângulo Mineiro (IFTM), campus Ituiutaba.",
       "É o segundo jogo de uma série. O primeiro é o SQL Planet, para aprender SQL.",
-      "Código aberto, licença MIT. O progresso fica só no seu navegador."
+      "Código aberto, licença MIT. O progresso fica só no seu navegador, e estatísticas de uso só são enviadas se você aceitar (veja \"Privacidade\")."
     ],
     "linkSqlPlanet": "Jogar o SQL Planet",
     "linkCodigo": "Código-fonte no GitHub"

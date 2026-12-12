@@ -323,7 +323,14 @@ O progresso (`progresso.js`) também é isolado: para sincronizar com um servido
 3. Commit, push e, na VPS, `git pull && docker compose up -d --build`.
 
 Com o placeholder, nada é carregado nem enviado. Só acessos vindos de `andrebatista.dev.br` são contados,
-e o modo de teste não envia nada. Nenhum dado pessoal nem nada que o aluno digita é enviado.
+e o modo de teste não envia nada. Nada do que o aluno digita é enviado.
+
+**Consentimento (`js/consentimento.js`):** o script do Umami só é carregado depois que a pessoa clica em
+"Aceitar estatísticas" no aviso da primeira visita (ou no menu Privacidade). A escolha fica em
+`localStorage["normaliza-ai:consentimento-estatisticas"]` com data, hora e versão da política. Recusar grava
+também `umami.disabled`, que o próprio Umami respeita. Se o navegador enviar Do Not Track ou Global Privacy
+Control, o aviso nem aparece. Ao mudar a política de privacidade, aumente `VERSAO_POLITICA`: a pergunta volta.
+O tracker é carregado com `data-do-not-track` e `data-exclude-search`.
 
 | Evento no Umami | Dados |
 |---|---|
