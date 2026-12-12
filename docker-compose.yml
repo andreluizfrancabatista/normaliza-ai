@@ -7,3 +7,9 @@ services:
     # Só escuta localmente; o Nginx do host publica em https://andrebatista.dev.br/normaliza-ai/
     ports:
       - "127.0.0.1:8092:80"
+    # Limita os logs do container (no máximo 3 arquivos de 1 MB)
+    logging:
+      driver: json-file
+      options:
+        max-size: "1m"
+        max-file: "3"
