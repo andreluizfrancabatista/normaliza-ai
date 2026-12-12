@@ -17,6 +17,8 @@ import { adicionarAdaptador, definirContexto, desligar, novaSessao, registrar } 
 import { criarAdaptadorLocal, lerEventosLocais } from './eventos/adaptador-local.js';
 import { criarAdaptadorUmami } from './eventos/adaptador-umami.js';
 import { CONFIG_UMAMI } from './analytics-config.js';
+import { aceitouEstatisticas, escolha, navegadorPedeNaoRastrear } from './consentimento.js';
+import { mostrarAvisoPrivacidade } from './ui/aviso-privacidade.js';
 import { h } from './ui/dom.js';
 import { telaInicio, telaMapa, telaFinal } from './ui/telas.js';
 import { telaFase } from './ui/tela-fase.js';
@@ -103,6 +105,14 @@ async function rotear() {
   if (alvo && !document.querySelector('dialog[open]') && !raiz.querySelector('.dialogo.conversando')) alvo.focus({ preventScroll: true });
 }
 
+let estatisticasLigadas = false;
+function ligarEstatisticas() {
+  if (estatisticasLigadas) return;
+  const umami = criarAdaptadorUmami(CONFIG_UMAMI, aceitouEstatisticas);
+  if (umami) { adicionarAdaptador(umami); estatisticasLigadas = true; }
+}
+app.ligarEstatisticas = ligarEstatisticas;
+
 async function iniciar() {
   try {
     await carregarIdioma(idiomaPreferido());
@@ -138,8 +148,12 @@ async function iniciar() {
   } else {
     definirContexto({ sessao: novaSessao(), idioma: idiomaAtual() });
     adicionarAdaptador(criarAdaptadorLocal());
-    const umami = criarAdaptadorUmami(CONFIG_UMAMI);
-    if (umami) adicionarAdaptador(umami);
+    // Umami só depois do "aceito". Sem escolha registrada, mostra o aviso
+    // (a menos que o navegador peça para não rastrear: aí nem pergunta).
+    if (aceitouEstatisticas()) ligarEstatisticas();
+    else if (!escolha() && !navegadorPedeNaoRastrear()) {
+      mostrarAvisoPrivacidade({ aoAceitar: ligarEstatisticas });
+    }
   }
   progresso.carregar();
 

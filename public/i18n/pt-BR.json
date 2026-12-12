@@ -39,7 +39,10 @@
     "detetive": {
       "titulo": "O Detetive",
       "sinopse": "Um colar de pérolas sumiu do Hotel Aurora. As fichas da delegacia estão cheias de registros repetidos e contradições. Cada tabela organizada é uma pista.",
-      "personagens": { "lupa": "Detetive Lupa", "tito": "Tito, o escrivão" },
+      "personagens": {
+        "lupa": "Detetive Lupa",
+        "tito": "Tito, o escrivão"
+      },
       "final": {
         "titulo": "Caso encerrado!",
         "texto": "Fichas organizadas, contradições expostas e um culpado atrás das grades. A delegacia nunca teve um banco de dados tão limpo."
@@ -48,7 +51,10 @@
     "engenheiro": {
       "titulo": "O Engenheiro da Colônia",
       "sinopse": "Você chega à Colônia Vega-3 e herda um banco de dados mal projetado: suprimentos duplicados, módulos que somem, oxigênio com dois valores. Cada fase conserta um subsistema.",
-      "personagens": { "ravi": "Engenheiro Ravi", "orbi": "ORBI, a IA da colônia" },
+      "personagens": {
+        "ravi": "Engenheiro Ravi",
+        "orbi": "ORBI, a IA da colônia"
+      },
       "final": {
         "titulo": "Colônia religada!",
         "texto": "Zero falhas abertas. Os dados da Vega-3 agora estão normalizados, e ORBI até aprendeu a contar piadas (ruins)."
@@ -124,7 +130,11 @@
   "anomalias": {
     "pergunta": "Pergunta {n} de {total}",
     "tipoPergunta": "Que tipo de anomalia é essa?",
-    "tipos": { "insercao": "Inserção", "atualizacao": "Atualização", "exclusao": "Exclusão" },
+    "tipos": {
+      "insercao": "Inserção",
+      "atualizacao": "Atualização",
+      "exclusao": "Exclusão"
+    },
     "selecao": {
       "celulas": "Clique nas células da tabela para marcar (ou desmarcar).",
       "linhas": "Clique no número da linha para marcar (ou desmarcar).",
@@ -276,5 +286,12 @@
     "sqlPlanet": "Próximo passo: usar SQL nas tabelas que você projetou. Experimente o SQL Planet.",
     "outraHistoria": "Jogar a outra história",
     "verMapa": "Ver o mapa"
+  },
+  "privacidade": {
+    "avisoTitulo": "Estatísticas de uso",
+    "avisoTexto": "Podemos contar, sem identificar você, quantas pessoas jogam, quais fases concluem e em que tipo de erro mais tropeçam, para melhorar o jogo. Não usamos cookies nem guardamos seu endereço IP. Você pode mudar de ideia quando quiser, em \"Privacidade\".",
+    "saibaMais": "Política de privacidade",
+    "aceitar": "Aceitar estatísticas",
+    "recusar": "Agora não"
   }
 }

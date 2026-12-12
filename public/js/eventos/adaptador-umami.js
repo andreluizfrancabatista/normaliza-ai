@@ -9,10 +9,13 @@
  *   erro_validacao     { historia, fase, etapa, tipo }
  *   jogo_concluido     { historia, minutos }
  * Nada do que o aluno digita (nomes de tabelas etc.) é enviado.
+ *
+ * Só é criado depois que a pessoa aceita as estatísticas (js/consentimento.js).
+ * Se ela mudar de ideia, podeEnviar() passa a devolver false e nada mais sai.
  */
 const PLACEHOLDER = 'COLOQUE-AQUI-O-WEBSITE-ID';
 
-export function criarAdaptadorUmami(config) {
+export function criarAdaptadorUmami(config, podeEnviar = () => true) {
   if (!config || !config.websiteId || config.websiteId === PLACEHOLDER) return null;
 
   const s = document.createElement('script');
@@ -20,10 +23,13 @@ export function criarAdaptadorUmami(config) {
   s.src = config.scriptUrl;
   s.setAttribute('data-website-id', config.websiteId);
   if (config.domains) s.setAttribute('data-domains', config.domains);
+  s.setAttribute('data-do-not-track', 'true');   // respeita o "não rastrear" do navegador
+  s.setAttribute('data-exclude-search', 'true'); // não envia parâmetros da URL (?fase=...)
   document.head.appendChild(s);
 
   const pendentes = [];
   const enviar = (nome, dados) => {
+    if (!podeEnviar()) return;
     if (window.umami && typeof window.umami.track === 'function') {
       try { window.umami.track(nome, dados); } catch (e) { /* ignora */ }
     } else if (pendentes.length < 50) {
