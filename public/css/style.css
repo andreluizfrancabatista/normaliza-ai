@@ -367,6 +367,7 @@ body.arrastando, body.arrastando * { cursor: grabbing !important; }
 }
 .aviso-privacidade p { margin: 0; }
 .aviso-privacidade .acoes { margin-top: 10px; }
+body.com-aviso-privacidade .app { padding-bottom: 240px; }
 
 /* ------------------------------------------------------------ páginas legais */
 .pagina-legal { background: var(--fundo); }
