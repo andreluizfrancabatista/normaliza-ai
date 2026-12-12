@@ -4,9 +4,11 @@
 import { h, renderizar, imagem, icone, anunciar } from './dom.js';
 import { t, tLista, textosFase } from '../i18n.js';
 import { registrar } from '../eventos/eventos.js';
-import { ehPersistente } from '../armazenamento.js';
+import { ehPersistente, todosOsDados, apagarTudo } from '../armazenamento.js';
+import { escolha, registrarEscolha } from '../consentimento.js';
+import { URL_PRIVACIDADE, URL_TERMOS } from './aviso-privacidade.js';
 import * as progresso from '../progresso.js';
-import { abrirModal } from './modal.js';
+import { abrirModal, confirmar } from './modal.js';
 import { spritePersonagem } from './cena.js';
 import { botao } from './comum.js';
 
@@ -54,11 +56,14 @@ export function telaInicio(app) {
         botao(t('inicio.exportar'), () => modalExportar(), { classe: 'btn-fantasma' }),
         botao(t('inicio.importar'), () => modalImportar(app), { classe: 'btn-fantasma' }),
         botao(t('inicio.reiniciar'), () => modalReiniciar(app), { classe: 'btn-fantasma' }),
+        botao(t('inicio.privacidade'), () => modalPrivacidade(app), { classe: 'btn-fantasma' }),
         botao(t('inicio.sobre'), () => modalSobre(), { classe: 'btn-fantasma' })),
       h('footer', { class: 'rodape' },
         h('p', { class: 'dim pequeno' }, t('inicio.rodape'), ' ',
           h('a', { href: URL_SQL_PLANET }, t('menu.linkSqlPlanet')), ' - ',
-          h('a', { href: URL_CODIGO }, t('menu.linkCodigo'))))));
+          h('a', { href: URL_CODIGO }, t('menu.linkCodigo')), ' - ',
+          h('a', { href: URL_PRIVACIDADE }, t('privacidade.saibaMais')), ' - ',
+          h('a', { href: URL_TERMOS }, t('privacidade.termos'))))));
 }
 
 /* ================================================================== mapa */
@@ -130,6 +135,48 @@ export function telaFinal(app, hist) {
 
 function modalLista(chaveTitulo, chaveLista) {
   abrirModal({ titulo: t(chaveTitulo), conteudo: h('ol', {}, tLista(chaveLista).map((x) => h('li', {}, x))) });
+}
+
+function modalPrivacidade(app) {
+  const c = escolha();
+  const situacao = !c ? t('privacidade.situacaoNenhuma')
+    : t(c.estatisticas ? 'privacidade.situacaoAceita' : 'privacidade.situacaoRecusada', {
+      data: new Date(c.em).toLocaleString(document.documentElement.lang), versao: c.versao
+    });
+  const baixar = () => {
+    const dados = { geradoEm: new Date().toISOString(), jogo: 'Normaliza Aí', dados: todosOsDados() };
+    const url = URL.createObjectURL(new Blob([JSON.stringify(dados, null, 2)], { type: 'application/json' }));
+    const a = h('a', { href: url, download: 'normaliza-ai-meus-dados.json' });
+    document.body.append(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  };
+  const apagar = async () => {
+    if (await confirmar(t('privacidade.apagarTitulo'), t('privacidade.apagarConfirma'), t('privacidade.apagar'))) {
+      apagarTudo();
+      progresso.carregar();
+      anunciar(t('privacidade.apagado'));
+      location.reload();
+    }
+  };
+  abrirModal({
+    titulo: t('privacidade.titulo'),
+    conteudo: [
+      ...tLista('privacidade.resumo').map((x) => h('p', {}, x)),
+      h('p', {}, h('strong', {}, t('privacidade.situacao')), ' ', situacao),
+      h('p', {},
+        h('a', { href: URL_PRIVACIDADE, target: '_blank', rel: 'noopener' }, t('privacidade.saibaMais')), ' - ',
+        h('a', { href: URL_TERMOS, target: '_blank', rel: 'noopener' }, t('privacidade.termos'))),
+      h('div', { class: 'acoes' },
+        botao(t('privacidade.baixar'), baixar, { classe: 'btn-fantasma' }),
+        botao(t('privacidade.apagar'), apagar, { classe: 'btn-perigo' }))
+    ],
+    acoes: [
+      { texto: t('comum.fechar') },
+      c && c.estatisticas
+        ? { texto: t('privacidade.desligar'), aoClicar: () => { registrarEscolha(false); registrar('estatisticas_escolha', { aceitou: false }); anunciar(t('privacidade.desligadas')); } }
+        : { texto: t('privacidade.aceitar'), classe: 'btn-primario', aoClicar: () => { registrarEscolha(true); registrar('estatisticas_escolha', { aceitou: true }); app.ligarEstatisticas(); anunciar(t('privacidade.ligadas')); } }
+    ]
+  });
 }
 
 function modalSobre() {

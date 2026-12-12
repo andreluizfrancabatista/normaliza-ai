@@ -60,6 +60,39 @@ export function remover(chave) {
   try { localStorage.removeItem(k); } catch (e) { /* ignora */ }
 }
 
+/* ---------------------------------------------- direitos do titular */
+
+/** Todos os dados do jogo guardados neste navegador (para a pessoa baixar). */
+export function todosOsDados() {
+  const out = {};
+  for (const [k, v] of memoria) out[k] = v;
+  if (ehPersistente()) {
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (k && (k.startsWith(PREFIXO) || k === 'umami.disabled')) {
+          const v = localStorage.getItem(k);
+          try { out[k] = JSON.parse(v); } catch (e) { out[k] = v; }
+        }
+      }
+    } catch (e) { /* ignora */ }
+  }
+  return out;
+}
+
+/** Apaga todos os dados do jogo deste navegador (progresso, rascunhos, eventos e escolhas). */
+export function apagarTudo() {
+  memoria.clear();
+  try {
+    const chaves = [];
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && (k.startsWith(PREFIXO) || k === 'umami.disabled')) chaves.push(k);
+    }
+    chaves.forEach((k) => localStorage.removeItem(k));
+  } catch (e) { /* ignora */ }
+}
+
 /* ---------------------------------------------- código de exportação */
 
 function base64(texto) {

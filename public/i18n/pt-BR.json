@@ -33,7 +33,8 @@
     "importar": "Importar progresso",
     "reiniciar": "Reiniciar",
     "sobre": "Sobre o jogo",
-    "rodape": "Normaliza Aí é software livre (licença MIT)."
+    "rodape": "Normaliza Aí é software livre (licença MIT).",
+    "privacidade": "Privacidade"
   },
   "historias": {
     "detetive": {
@@ -292,6 +293,25 @@
     "avisoTexto": "Podemos contar, sem identificar você, quantas pessoas jogam, quais fases concluem e em que tipo de erro mais tropeçam, para melhorar o jogo. Não usamos cookies nem guardamos seu endereço IP. Você pode mudar de ideia quando quiser, em \"Privacidade\".",
     "saibaMais": "Política de privacidade",
     "aceitar": "Aceitar estatísticas",
-    "recusar": "Agora não"
+    "recusar": "Agora não",
+    "titulo": "Privacidade e seus dados",
+    "resumo": [
+      "O Normaliza Aí não tem cadastro: não pedimos nome, e-mail, idade nem senha.",
+      "Seu progresso fica só neste navegador. Ele não vai para nenhum servidor.",
+      "Se você aceitar, contamos estatísticas de uso sem identificar você (fases concluídas, tempo, tipos de erro). Não usamos cookies nem guardamos seu endereço IP."
+    ],
+    "situacao": "Estatísticas:",
+    "situacaoNenhuma": "você ainda não escolheu, então nada é enviado.",
+    "situacaoAceita": "aceitas em {data} (política versão {versao}).",
+    "situacaoRecusada": "recusadas em {data} (política versão {versao}). Nada é enviado.",
+    "termos": "Termos de uso",
+    "desligar": "Desligar estatísticas",
+    "desligadas": "Estatísticas desligadas. Nada mais será enviado.",
+    "ligadas": "Estatísticas ligadas. Obrigado!",
+    "baixar": "Baixar meus dados",
+    "apagar": "Apagar meus dados",
+    "apagarTitulo": "Apagar meus dados",
+    "apagarConfirma": "Isso apaga deste navegador todo o progresso das duas histórias, as fases em andamento, o registro de eventos e sua escolha sobre estatísticas. Não pode ser desfeito (a não ser que você tenha exportado o progresso).",
+    "apagado": "Seus dados foram apagados deste navegador."
   }
 }
