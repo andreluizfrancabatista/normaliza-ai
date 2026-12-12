@@ -1,6 +1,6 @@
 # Avaliação de "acesso provável" por crianças e adolescentes (ECA Digital) - Normaliza Aí
 
-Documento interno. Rascunho para revisão de um advogado. Data: [PREENCHER].
+Documento interno. Data: 12 de dezembro de 2026. Responsável: André Luiz França Batista (projeto pessoal).
 
 O Estatuto Digital da Criança e do Adolescente (Lei nº 15.211/2025, em vigor desde 17/03/2026) vale para produtos
 digitais direcionados a crianças e adolescentes ou de **acesso provável** por eles. Este documento registra a
@@ -25,8 +25,9 @@ avaliação do Normaliza Aí.
 4. Política de privacidade em linguagem simples, com seção específica para crianças e adolescentes.
 5. Canal de contato publicado.
 
-## Ponto para o advogado
+## Conclusão
 
-Como não há conteúdo impróprio, a verificação de idade obrigatória, que a lei exige para esse tipo de conteúdo,
-não parece se aplicar. Confirmar se alguma outra obrigação do ECA Digital ou do Decreto que o regulamenta se aplica
-a um jogo educacional gratuito, sem interação e de um autor pessoa física.
+O jogo é de acesso provável por adolescentes e por isso adota proteção por padrão (medidas acima). Como não há
+conteúdo impróprio para menores de 18 anos, a verificação de idade obrigatória, que a lei exige para esse tipo de
+conteúdo, não se aplica. Rever esta avaliação se o jogo ganhar cadastro, interação entre usuários, publicidade,
+venda ou conteúdo de outro tipo.

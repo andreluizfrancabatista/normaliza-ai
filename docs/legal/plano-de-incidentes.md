@@ -1,6 +1,6 @@
 # Plano de resposta a incidentes de segurança - Normaliza Aí
 
-Documento interno (não é publicado no site). Rascunho para revisão do autor e, se possível, de um advogado.
+Documento interno (não é publicado no site). Versão de 12 de dezembro de 2026.
 
 ## 1. Que dados podem ser atingidos
 
@@ -20,11 +20,10 @@ Documento interno (não é publicado no site). Rascunho para revisão do autor e
    incidente não precise ser comunicado (Resolução CD/ANPD nº 15/2024).
 3. **Avaliar o risco:** o incidente pode causar risco ou dano relevante às pessoas? Para este jogo, o cenário mais
    provável (vazamento de estatísticas sem identificação) tende a ser de baixo risco; vazamento dos logs com IP
-   exige avaliação mais cuidadosa. Na dúvida, consultar um advogado.
+   exige avaliação mais cuidadosa. Na dúvida, comunicar.
 4. **Comunicar, se houver risco ou dano relevante:**
    - à ANPD, pelo formulário de Comunicação de Incidente de Segurança no site gov.br/anpd, em até 3 dias úteis
      a partir de quando se soube que dados pessoais foram afetados (podendo complementar depois);
-     verificar se o prazo em dobro para agentes de pequeno porte se aplica;
    - às pessoas afetadas, no mesmo prazo. Como o jogo não tem cadastro nem e-mail, o aviso é publicado em
      destaque na página inicial do jogo e no site pessoal, por pelo menos 3 meses, em linguagem simples:
      o que aconteceu, quais dados, quais riscos, o que foi feito e o contato para dúvidas.
@@ -32,9 +31,8 @@ Documento interno (não é publicado no site). Rascunho para revisão do autor e
 
 ## 3. Contatos
 
-- Responsável: André Luiz França Batista - [PREENCHER: e-mail e telefone para emergências]
-- Hospedagem: Hostinger - [PREENCHER: canal de suporte e de abuso da Hostinger]
-- Advogado ou assessoria (se houver): [PREENCHER]
+- Responsável: André Luiz França Batista - andre.iftm@gmail.com
+- Hospedagem: Hostinger - suporte pelo painel da Hostinger (hPanel)
 
 ## 4. Prevenção (revisar a cada 6 meses)
 

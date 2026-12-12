@@ -332,6 +332,10 @@ também `umami.disabled`, que o próprio Umami respeita. Se o navegador enviar D
 Control, o aviso nem aparece. Ao mudar a política de privacidade, aumente `VERSAO_POLITICA`: a pergunta volta.
 O tracker é carregado com `data-do-not-track` e `data-exclude-search`.
 
+**Privacidade e prazos:** a política (`public/legal/privacidade.pt-BR.html`) promete guardar estatísticas e logs
+por até 12 meses. Como cumprir isso na VPS: [docs/legal/retencao-de-dados.md](docs/legal/retencao-de-dados.md).
+Plano de incidentes: [docs/legal/plano-de-incidentes.md](docs/legal/plano-de-incidentes.md).
+
 | Evento no Umami | Dados |
 |---|---|
 | `historia_escolhida` | `historia` |
