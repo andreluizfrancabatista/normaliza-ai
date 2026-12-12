@@ -240,5 +240,7 @@ https://github.com/andreluizfrancabatista/normaliza-ai. Acesso em: dia mês ano.
 <sub>Desenvolvido por André Luiz França Batista, professor do Instituto Federal do Triângulo Mineiro (IFTM),
 campus Ituiutaba. É o segundo jogo de uma série; o primeiro é o
 [SQL Planet](https://andrebatista.dev.br/sql-planet/).
-Fontes: Chakra Petch, Atkinson Hyperlegible e JetBrains Mono (SIL Open Font License).
+Fontes: Chakra Petch, Atkinson Hyperlegible e JetBrains Mono (SIL Open Font License; textos das licenças em
+`public/fonts/`). Arte gerada com o Gemini e código escrito com o apoio do Claude, sob especificação e revisão do
+autor. Lista completa de componentes de terceiros: [TERCEIROS.md](TERCEIROS.md).
 Documentação técnica para desenvolvimento: [README-DEV.md](README-DEV.md).</sub>
